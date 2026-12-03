@@ -1,0 +1,80 @@
+# ============================================================================
+# Orquestación local con Docker Compose - Proyecto Reserva Pista de Pádel
+# Levanta 3 servicios desacoplados:
+#   1. db       -> PostgreSQL 16 con volumen persistente (pgdata)
+#   2. backend  -> API REST Node.js/Express stateless
+#   3. frontend -> App React servida por Nginx con proxy /api hacia backend
+# ============================================================================
+
+services:
+  # Base de datos relacional PostgreSQL 16 (único servicio con estado persistente)
+  db:
+    image: postgres:16-alpine
+    container_name: padel_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-padel_pueblo}
+      POSTGRES_USER: ${DB_USER:-admin_padel}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-padel_dev_password}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # Volumen persistente donde PostgreSQL guarda los datos entre reinicios
+      - pgdata:/var/lib/postgresql/data
+      # Script SQL de inicialización montado en modo solo lectura
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    # Comprobación periódica para que el backend espere hasta que PostgreSQL acepte conexiones
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-admin_padel} -d ${DB_NAME:-padel_pueblo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Servidor API REST (Java 21 + Spring Boot 3) completamente stateless
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: padel_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: ${BACKEND_PORT:-4000}
+      # Conexión JDBC a PostgreSQL dentro de la red interna de Docker ("db")
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${DB_NAME:-padel_pueblo}
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-admin_padel}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-padel_dev_password}
+      # Configuración de autenticación stateless (JWT + Google OAuth 2.0)
+      JWT_SECRET: ${JWT_SECRET:-cambia_este_secreto_en_produccion}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-604800000}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      # Parámetros configurables de horario de la pista
+      SLOT_DURATION_MINUTES: ${SLOT_DURATION_MINUTES:-90}
+      OPENING_TIME: ${OPENING_TIME:-09:00}
+      CLOSING_TIME: ${CLOSING_TIME:-22:30}
+      TIMEZONE: ${TIMEZONE:-Europe/Madrid}
+    ports:
+      - "${BACKEND_PORT:-4000}:4000"
+
+  # Cliente web React (compilado con Vite y servido mediante Nginx stateless)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      # Variables inyectadas en tiempo de compilación de Vite
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/api}
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+    container_name: padel_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+
+# Definición del volumen persistente de PostgreSQL
+volumes:
+  pgdata:
