@@ -1,7 +1,8 @@
 /**
  * Cabecera superior compartida (Shared Shell) del diseño Google Stitch:
- * - Izquierda: Logo oficial de FramonPadel + botón hamburguesa con bocadillo desplegable.
- * - Derecha: Pastilla con iniciales, nombre y correo del usuario autenticado.
+ * - Izquierda: Logo oficial de FramonPadel + botón hamburguesa con bocadillo de navegación.
+ * - Perfil de usuario clicable: al pulsar sobre el nombre y correo se despliega un popover
+ *   contextual con la opción de "Cerrar sesión".
  */
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
@@ -23,22 +24,33 @@ function obtenerIniciales(nombre: string): string {
 export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
   const { usuario, cerrarSesion } = useAuth();
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [perfilAbierto, setPerfilAbierto] = useState(false);
   const menuContainerRef = useRef<HTMLDivElement>(null);
+  const perfilContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
       if (
         menuAbierto &&
         menuContainerRef.current &&
-        !menuContainerRef.current.contains(event.target as Node)
+        !menuContainerRef.current.contains(target)
       ) {
         setMenuAbierto(false);
+      }
+      if (
+        perfilAbierto &&
+        perfilContainerRef.current &&
+        !perfilContainerRef.current.contains(target)
+      ) {
+        setPerfilAbierto(false);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuAbierto(false);
+        setPerfilAbierto(false);
       }
     };
 
@@ -48,7 +60,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
       document.removeEventListener('click', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [menuAbierto]);
+  }, [menuAbierto, perfilAbierto]);
 
   const seleccionarOpcion = (vista: VistaApp) => {
     onCambiarVista(vista);
@@ -91,6 +103,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
           aria-expanded={menuAbierto}
           onClick={(e) => {
             e.stopPropagation();
+            setPerfilAbierto(false);
             setMenuAbierto((prev) => !prev);
           }}
           className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface shadow-sm hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer"
@@ -100,13 +113,12 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
           </span>
         </button>
 
-        {/* Bocadillo / Popover del menú principal */}
+        {/* Bocadillo / Popover del menú principal (sin Cerrar sesión) */}
         {menuAbierto && (
           <nav
             aria-label="Menú principal"
             className="absolute top-full left-0 mt-gutter-sm w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-xs z-30"
           >
-            {/* Flecha superior del bocadillo */}
             <div
               aria-hidden="true"
               className="absolute -top-2 left-4 w-4 h-4 rotate-45 bg-light-surface-container-lowest border-l border-t border-light-outline-variant"
@@ -157,44 +169,89 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
                 </span>
                 <span className="font-label text-label-md">Normas e información</span>
               </button>
-
-              <div className="my-gutter-xs border-t border-light-outline-variant" />
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuAbierto(false);
-                  cerrarSesion();
-                }}
-                className="w-full flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left text-light-error hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-colors duration-state-change ease-state-change cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
-                  logout
-                </span>
-                <span className="font-label text-label-md">Cerrar sesión</span>
-              </button>
             </div>
           </nav>
         )}
       </div>
 
-      {/* Derecha: Usuario autenticado */}
+      {/* Bloque interactivo de perfil del usuario (nombre + correo) con menú de Cerrar sesión */}
       {usuario && (
-        <div className="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-xs pr-gutter-md py-gutter-xs shadow-sm shrink-0">
-          <div
-            aria-hidden="true"
-            className="w-9 h-9 rounded-full bg-brand-gold text-brand-espresso font-headline text-label-lg flex items-center justify-center shrink-0"
+        <div ref={perfilContainerRef} className="relative shrink-0">
+          <button
+            type="button"
+            aria-label="Opciones de cuenta"
+            aria-expanded={perfilAbierto}
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuAbierto(false);
+              setPerfilAbierto((prev) => !prev);
+            }}
+            className={`inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest border pl-gutter-xs pr-gutter-md py-gutter-xs shadow-sm hover:bg-light-surface-container-low hover:border-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer ${
+              perfilAbierto
+                ? 'border-brand-gold ring-2 ring-brand-gold/30'
+                : 'border-light-outline-variant'
+            }`}
           >
-            {obtenerIniciales(usuario.nombre)}
-          </div>
-          <div className="flex flex-col text-left">
-            <span className="font-label text-label-md text-light-on-surface leading-tight">
-              {usuario.nombre}
+            <div
+              aria-hidden="true"
+              className="w-9 h-9 rounded-full bg-brand-gold text-brand-espresso font-headline text-label-lg flex items-center justify-center shrink-0"
+            >
+              {obtenerIniciales(usuario.nombre)}
+            </div>
+            <div className="flex flex-col text-left">
+              <span className="font-label text-label-md text-light-on-surface leading-tight">
+                {usuario.nombre}
+              </span>
+              <span className="font-body text-body-sm text-light-on-surface-variant hidden sm:block">
+                {usuario.correo}
+              </span>
+            </div>
+            <span
+              className={`material-symbols-outlined text-title-md text-light-on-surface-variant transition-transform duration-state-change ${
+                perfilAbierto ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            >
+              expand_more
             </span>
-            <span className="font-body text-body-sm text-light-on-surface-variant hidden sm:block">
-              {usuario.correo}
-            </span>
-          </div>
+          </button>
+
+          {/* Popover contextual con Cerrar sesión */}
+          {perfilAbierto && (
+            <div
+              role="menu"
+              aria-label="Menú de usuario"
+              className="absolute top-full right-0 mt-gutter-sm w-60 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-xs z-30"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute -top-2 right-6 w-4 h-4 rotate-45 bg-light-surface-container-lowest border-l border-t border-light-outline-variant"
+              />
+
+              <div className="relative z-10 flex flex-col gap-gutter-xs">
+                <div className="px-gutter-md py-gutter-xs border-b border-light-outline-variant sm:hidden">
+                  <p className="font-body text-body-sm text-light-on-surface-variant truncate">
+                    {usuario.correo}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setPerfilAbierto(false);
+                    cerrarSesion();
+                  }}
+                  className="w-full flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left text-light-error hover:bg-light-error/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-colors duration-state-change ease-state-change cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
+                    logout
+                  </span>
+                  <span className="font-label text-label-md">Cerrar sesión</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </header>

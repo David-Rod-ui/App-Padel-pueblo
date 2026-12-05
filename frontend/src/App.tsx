@@ -178,12 +178,14 @@ export function App({ googleConfigurado }: { googleConfigurado: boolean }) {
             disponibilidad={disponibilidad}
             cargando={cargandoSlots}
             reservando={reservando}
+            cancelandoId={cancelandoId}
             feedback={feedback}
             onCambiarFecha={(nuevaFecha) => {
               setFeedback(null);
               setFecha(nuevaFecha);
             }}
             onConfirmarReserva={handleConfirmarReserva}
+            onCancelarReserva={handleCancelarReserva}
           />
         )}
 
