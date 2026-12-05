@@ -84,6 +84,10 @@ export function CalendarioView({
   const [reservaSeleccionadaId, setReservaSeleccionadaId] = useState<number | null>(null);
   // Control del modal de confirmación ('reservar' | 'cancelar' | null)
   const [modalAccion, setModalAccion] = useState<'reservar' | 'cancelar' | null>(null);
+  // Dirección de barrido al navegar entre semanas, días o turnos
+  const [direccionSemana, setDireccionSemana] = useState<'adelante' | 'atras' | null>(null);
+  const [direccionDia, setDireccionDia] = useState<'adelante' | 'atras' | null>(null);
+  const [direccionTurno, setDireccionTurno] = useState<'adelante' | 'atras' | null>(null);
 
   const hoyIso = useMemo(() => formatLocalDateISO(new Date()), []);
 
@@ -129,6 +133,11 @@ export function CalendarioView({
   }, [inicioSemana, hoyIso]);
 
   const cambiarSemana = (desplazamientoDias: number) => {
+    const dir = desplazamientoDias > 0 ? 'adelante' : 'atras';
+    setDireccionSemana(dir);
+    setDireccionDia(dir);
+    setDireccionTurno(dir);
+
     const nuevoLunes = new Date(
       inicioSemana.getFullYear(),
       inicioSemana.getMonth(),
@@ -142,6 +151,24 @@ export function CalendarioView({
     setReservaSeleccionadaId(null);
     onCambiarFecha(fechaObjetivo);
   };
+
+  const seleccionarDia = (nuevoIso: string) => {
+    if (nuevoIso === fechaSeleccionada) return;
+    const dir = nuevoIso > fechaSeleccionada ? 'adelante' : 'atras';
+    setDireccionDia(dir);
+    setDireccionTurno(dir);
+    setHoraSeleccionada(null);
+    setReservaSeleccionadaId(null);
+    onCambiarFecha(nuevoIso);
+  };
+
+  const claseBarrido = (dir: 'adelante' | 'atras' | null): string => {
+    if (dir === 'adelante') return 'slide-from-right';
+    if (dir === 'atras') return 'slide-from-left';
+    return '';
+  };
+
+  const claveSemana = formatLocalDateISO(inicioSemana);
 
   const tramoLibreSeleccionado: SlotDisponibilidad | undefined =
     disponibilidad?.tramos.find((t) => t.hora === horaSeleccionada);
@@ -244,46 +271,45 @@ export function CalendarioView({
           </div>
         </div>
 
-        {/* Franja de 7 días de la semana */}
-        <div
-          role="tablist"
-          aria-label="Días de la semana"
-          className="grid grid-cols-7 gap-gutter-xs sm:gap-gutter-sm"
-        >
-          {diasSemana.map((dia) => {
-            const seleccionado = dia.iso === fechaSeleccionada;
-            return (
-              <button
-                key={dia.iso}
-                type="button"
-                role="tab"
-                aria-selected={seleccionado}
-                onClick={() => {
-                  setHoraSeleccionada(null);
-                  setReservaSeleccionadaId(null);
-                  onCambiarFecha(dia.iso);
-                }}
-                className={`flex flex-col items-center justify-center rounded-lg py-gutter-sm px-gutter-xs transition-colors duration-state-change ease-state-change cursor-pointer ${
-                  seleccionado
-                    ? 'active-selectable bg-brand-gold text-brand-espresso shadow-md'
-                    : dia.esPasado
-                      ? 'bg-light-surface-container-high/60 text-light-on-surface-variant opacity-70 hover:bg-light-surface-container'
-                      : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'
-                }`}
-              >
-                <span
-                  className={`font-label text-label-sm ${
-                    seleccionado ? 'text-brand-espresso' : 'text-light-on-surface-variant'
+        {/* Franja de 7 días de la semana con barrido direccional */}
+        <div className="overflow-x-hidden py-1 -my-1">
+          <div
+            key={claveSemana}
+            role="tablist"
+            aria-label="Días de la semana"
+            className={`grid grid-cols-7 gap-gutter-xs sm:gap-gutter-sm ${claseBarrido(direccionSemana)}`}
+          >
+            {diasSemana.map((dia) => {
+              const seleccionado = dia.iso === fechaSeleccionada;
+              return (
+                <button
+                  key={dia.iso}
+                  type="button"
+                  role="tab"
+                  aria-selected={seleccionado}
+                  onClick={() => seleccionarDia(dia.iso)}
+                  className={`flex flex-col items-center justify-center rounded-lg py-gutter-sm px-gutter-xs transition-colors duration-state-change ease-state-change cursor-pointer ${
+                    seleccionado
+                      ? 'active-selectable bg-brand-gold text-brand-espresso shadow-md'
+                      : dia.esPasado
+                        ? 'bg-light-surface-container-high/60 text-light-on-surface-variant opacity-70 hover:bg-light-surface-container'
+                        : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'
                   }`}
                 >
-                  {dia.etiquetaDia}
-                </span>
-                <span className="font-headline text-title-md tabular-nums">
-                  {dia.numeroDia}
-                </span>
-              </button>
-            );
-          })}
+                  <span
+                    className={`font-label text-label-sm ${
+                      seleccionado ? 'text-brand-espresso' : 'text-light-on-surface-variant'
+                    }`}
+                  >
+                    {dia.etiquetaDia}
+                  </span>
+                  <span className="font-headline text-title-md tabular-nums">
+                    {dia.numeroDia}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Leyenda de estados */}
@@ -311,43 +337,131 @@ export function CalendarioView({
           </div>
         </div>
 
-        {/* Cuadrícula de tramos horarios reales del backend */}
-        {cargando ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-md flex-1">
-            {Array.from({ length: 9 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="min-h-[82px] animate-pulse rounded-xl bg-light-surface-container-low border border-light-outline-variant"
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-md flex-1">
-            {(disponibilidad?.tramos ?? []).map((tramo) => {
-              const seleccionadaLibre = horaSeleccionada === tramo.hora;
-              const seleccionadaPropia =
-                tramo.esMia &&
-                tramo.reservaId !== null &&
-                reservaSeleccionadaId === tramo.reservaId;
-              const etiquetaHora = `${tramo.hora} - ${tramo.horaFin}`;
+        {/* Cuadrícula de tramos horarios reales del backend con barrido direccional */}
+        <div className="overflow-x-hidden flex-1 flex flex-col py-1 -my-1">
+          {cargando ? (
+            <div
+              key={`loading-${fechaSeleccionada}`}
+              className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-md flex-1 ${claseBarrido(direccionDia)}`}
+            >
+              {Array.from({ length: 9 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="min-h-[82px] animate-pulse rounded-xl bg-light-surface-container-low border border-light-outline-variant"
+                />
+              ))}
+            </div>
+          ) : (
+            <div
+              key={`slots-${fechaSeleccionada}`}
+              className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-gutter-sm sm:gap-gutter-md flex-1 ${claseBarrido(direccionDia)}`}
+            >
+              {(disponibilidad?.tramos ?? []).map((tramo) => {
+                const seleccionadaLibre = horaSeleccionada === tramo.hora;
+                const seleccionadaPropia =
+                  tramo.esMia &&
+                  tramo.reservaId !== null &&
+                  reservaSeleccionadaId === tramo.reservaId;
+                const etiquetaHora = `${tramo.hora} - ${tramo.horaFin}`;
 
-              // Tramo propio: clicable para seleccionar y cancelar desde el calendario
-              if (tramo.esMia && tramo.reservaId !== null) {
+                // Tramo propio: clicable para seleccionar y cancelar desde el calendario
+                if (tramo.esMia && tramo.reservaId !== null) {
+                  return (
+                    <button
+                      key={tramo.hora}
+                      type="button"
+                      aria-pressed={seleccionadaPropia}
+                      onClick={() => {
+                        const horaAnterior =
+                          tramoLibreSeleccionado?.hora ??
+                          tramoObjetivoCancelacion?.hora;
+                        if (horaAnterior && tramo.hora !== horaAnterior) {
+                          setDireccionTurno(
+                            tramo.hora > horaAnterior ? 'adelante' : 'atras'
+                          );
+                        }
+                        setHoraSeleccionada(null);
+                        setReservaSeleccionadaId(
+                          seleccionadaPropia ? null : tramo.reservaId
+                        );
+                      }}
+                      className={`flex flex-col items-center justify-center gap-gutter-xs rounded-xl px-gutter-sm py-gutter-md sm:p-gutter-md transition-all duration-state-change ease-state-change cursor-pointer ${
+                        seleccionadaPropia
+                          ? 'active-selectable border-2 border-light-error bg-light-error/10 text-light-error shadow-md'
+                          : 'border-2 border-success bg-success-container text-on-success-container hover:shadow-md'
+                      }`}
+                    >
+                      <span className="font-mono text-body-md tabular-nums">
+                        {etiquetaHora}
+                      </span>
+                      <span
+                        className={`font-label text-label-sm ${
+                          seleccionadaPropia ? 'text-light-error' : 'text-success'
+                        }`}
+                      >
+                        {seleccionadaPropia ? 'Seleccionada para cancelar' : 'Tu reserva'}
+                      </span>
+                    </button>
+                  );
+                }
+
+                if (tramo.estado === 'ocupada') {
+                  return (
+                    <button
+                      key={tramo.hora}
+                      type="button"
+                      disabled
+                      className="flex flex-col items-center justify-center gap-gutter-xs rounded-xl border border-light-outline-variant bg-light-surface-container-high px-gutter-sm py-gutter-md sm:p-gutter-md text-light-on-surface-variant cursor-not-allowed"
+                    >
+                      <span className="font-mono text-body-md tabular-nums">
+                        {etiquetaHora}
+                      </span>
+                      <span className="font-label text-label-sm">
+                        {tramo.reservadoPor ? `Reservada (${tramo.reservadoPor})` : 'Reservada'}
+                      </span>
+                    </button>
+                  );
+                }
+
+                if (tramo.estado === 'pasada') {
+                  return (
+                    <button
+                      key={tramo.hora}
+                      type="button"
+                      disabled
+                      className="flex flex-col items-center justify-center gap-gutter-xs rounded-xl border border-light-outline-variant bg-light-surface-container-high/50 px-gutter-sm py-gutter-md sm:p-gutter-md text-light-outline opacity-65 cursor-not-allowed"
+                    >
+                      <span className="font-mono text-body-md tabular-nums">
+                        {etiquetaHora}
+                      </span>
+                      <span className="font-label text-label-sm">Hora pasada</span>
+                    </button>
+                  );
+                }
+
                 return (
                   <button
                     key={tramo.hora}
                     type="button"
-                    aria-pressed={seleccionadaPropia}
+                    aria-pressed={seleccionadaLibre}
                     onClick={() => {
-                      setHoraSeleccionada(null);
-                      setReservaSeleccionadaId(
-                        seleccionadaPropia ? null : tramo.reservaId
-                      );
+                      const horaAnterior =
+                        tramoLibreSeleccionado?.hora ??
+                        tramoObjetivoCancelacion?.hora;
+                      if (horaAnterior && tramo.hora !== horaAnterior) {
+                        setDireccionTurno(
+                          tramo.hora > horaAnterior ? 'adelante' : 'atras'
+                        );
+                      } else {
+                        setDireccionTurno('adelante');
+                      }
+                      setReservaSeleccionadaId(null);
+                      setHoraSeleccionada(seleccionadaLibre ? null : tramo.hora);
                     }}
-                    className={`flex flex-col items-center justify-center gap-gutter-xs rounded-xl px-gutter-sm py-gutter-md sm:p-gutter-md transition-all duration-state-change ease-state-change cursor-pointer ${
-                      seleccionadaPropia
-                        ? 'active-selectable border-2 border-light-error bg-light-error/10 text-light-error shadow-md'
-                        : 'border-2 border-success bg-success-container text-on-success-container hover:shadow-md'
+                    className={`flex flex-col items-center justify-center gap-gutter-xs rounded-xl px-gutter-sm py-gutter-md sm:p-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer ${
+                      seleccionadaLibre
+                        ? 'active-selectable border-2 border-brand-amber bg-brand-gold text-brand-espresso shadow-md'
+                        : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-brand-gold hover:bg-light-surface-container-low'
                     }`}
                   >
                     <span className="font-mono text-body-md tabular-nums">
@@ -355,79 +469,17 @@ export function CalendarioView({
                     </span>
                     <span
                       className={`font-label text-label-sm ${
-                        seleccionadaPropia ? 'text-light-error' : 'text-success'
+                        seleccionadaLibre ? 'text-brand-espresso' : 'text-light-primary'
                       }`}
                     >
-                      {seleccionadaPropia ? 'Seleccionada para cancelar' : 'Tu reserva'}
+                      {seleccionadaLibre ? 'Seleccionada' : 'Disponible'}
                     </span>
                   </button>
                 );
-              }
-
-              if (tramo.estado === 'ocupada') {
-                return (
-                  <button
-                    key={tramo.hora}
-                    type="button"
-                    disabled
-                    className="flex flex-col items-center justify-center gap-gutter-xs rounded-xl border border-light-outline-variant bg-light-surface-container-high px-gutter-sm py-gutter-md sm:p-gutter-md text-light-on-surface-variant cursor-not-allowed"
-                  >
-                    <span className="font-mono text-body-md tabular-nums">
-                      {etiquetaHora}
-                    </span>
-                    <span className="font-label text-label-sm">
-                      {tramo.reservadoPor ? `Reservada (${tramo.reservadoPor})` : 'Reservada'}
-                    </span>
-                  </button>
-                );
-              }
-
-              if (tramo.estado === 'pasada') {
-                return (
-                  <button
-                    key={tramo.hora}
-                    type="button"
-                    disabled
-                    className="flex flex-col items-center justify-center gap-gutter-xs rounded-xl border border-light-outline-variant bg-light-surface-container-high/50 px-gutter-sm py-gutter-md sm:p-gutter-md text-light-outline opacity-65 cursor-not-allowed"
-                  >
-                    <span className="font-mono text-body-md tabular-nums">
-                      {etiquetaHora}
-                    </span>
-                    <span className="font-label text-label-sm">Hora pasada</span>
-                  </button>
-                );
-              }
-
-              return (
-                <button
-                  key={tramo.hora}
-                  type="button"
-                  aria-pressed={seleccionadaLibre}
-                  onClick={() => {
-                    setReservaSeleccionadaId(null);
-                    setHoraSeleccionada(seleccionadaLibre ? null : tramo.hora);
-                  }}
-                  className={`flex flex-col items-center justify-center gap-gutter-xs rounded-xl px-gutter-sm py-gutter-md sm:p-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer ${
-                    seleccionadaLibre
-                      ? 'active-selectable border-2 border-brand-amber bg-brand-gold text-brand-espresso shadow-md'
-                      : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-brand-gold hover:bg-light-surface-container-low'
-                  }`}
-                >
-                  <span className="font-mono text-body-md tabular-nums">
-                    {etiquetaHora}
-                  </span>
-                  <span
-                    className={`font-label text-label-sm ${
-                      seleccionadaLibre ? 'text-brand-espresso' : 'text-light-primary'
-                    }`}
-                  >
-                    {seleccionadaLibre ? 'Seleccionada' : 'Disponible'}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+              })}
+            </div>
+          )}
+        </div>
 
         {/* Barra inferior con resumen + botones de Cancelar reserva y Reservar pista */}
         <article className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col lg:flex-row items-center justify-between gap-gutter-md">
@@ -439,13 +491,16 @@ export function CalendarioView({
                   : 'event_available'}
               </span>
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col overflow-x-hidden">
               <span className="font-label text-label-sm text-light-on-surface-variant">
                 {tramoObjetivoCancelacion && !tramoLibreSeleccionado
                   ? 'Tu reserva en este día'
                   : 'Turno seleccionado'}
               </span>
-              <span className="font-headline text-title-md text-light-on-surface tabular-nums">
+              <span
+                key={`${fechaSeleccionada}-${tramoLibreSeleccionado?.hora ?? tramoObjetivoCancelacion?.hora ?? 'none'}`}
+                className={`font-headline text-title-md text-light-on-surface tabular-nums ${claseBarrido(direccionTurno)}`}
+              >
                 {tramoLibreSeleccionado
                   ? `${fechaBonita} · ${tramoLibreSeleccionado.hora} - ${tramoLibreSeleccionado.horaFin}`
                   : tramoObjetivoCancelacion

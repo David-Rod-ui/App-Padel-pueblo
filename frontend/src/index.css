@@ -59,8 +59,41 @@
   }
 }
 
+/* Barrido direccional (60fps) para cambios de semana, día y turno en el calendario */
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .view-enter {
   animation: viewEnter 250ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.slide-from-right {
+  animation: slideFromRight 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  will-change: transform, opacity;
+}
+
+.slide-from-left {
+  animation: slideFromLeft 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  will-change: transform, opacity;
 }
 
 .modal-backdrop-enter {
@@ -95,7 +128,9 @@
   .view-enter,
   .modal-backdrop-enter,
   .modal-panel-enter,
-  .popover-enter {
+  .popover-enter,
+  .slide-from-right,
+  .slide-from-left {
     animation: none;
   }
   .active-selectable:hover:not(:disabled) {

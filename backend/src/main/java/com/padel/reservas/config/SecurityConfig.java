@@ -36,7 +36,7 @@ public class SecurityConfig {
     public SecurityConfig(
             JwtAuthenticationFilter jwtAuthenticationFilter,
             ObjectMapper objectMapper,
-            @Value("${app.cors.origin:http://localhost:8080,http://localhost:5173}") String corsOriginsRaw
+            @Value("${app.cors.origin:http://localhost:8080,http://localhost:5173,http://192.168.1.143:8080}") String corsOriginsRaw
     ) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
         this.objectMapper = objectMapper;
