@@ -85,8 +85,8 @@ export function AuthFlowView({ googleConfigurado }: AuthFlowViewProps) {
         aria-label={pasoClave ? 'Introducir Clave de Reserva' : 'Acceso con Google'}
         className="view-enter relative z-10 flex-1 min-h-0 flex flex-col w-full bg-light-surface-container-lowest shadow-2xl overflow-hidden md:flex-none md:max-w-5xl md:rounded-xl md:grid md:grid-cols-12 md:h-[600px]"
       >
-        {/* Imagen de portada: en móvil ocupa ~52dvh con object-top para mantener la iglesia siempre visible */}
-        <div className="relative h-[58dvh] shrink-0 md:h-auto md:min-h-full md:col-span-6 bg-brand-gold overflow-hidden">
+        {/* Imagen de portada: Modificada 60dvh para que se vea bien la imagen */}
+        <div className="relative h-[60dvh] shrink-0 md:h-auto md:min-h-full md:col-span-6 bg-brand-gold overflow-hidden">
           <img
             src="/images/portada.jpg"
             alt="Iglesia y casas tradicionales del pueblo de Cabeza de Framontanos bajo el sol"
