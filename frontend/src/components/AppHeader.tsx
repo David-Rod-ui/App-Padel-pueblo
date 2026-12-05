@@ -81,7 +81,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
         >
           <div className="w-9 h-9 md:w-12 md:h-12 rounded-lg overflow-hidden bg-brand-gold shadow-md ring-2 ring-light-surface-container flex items-center justify-center shrink-0">
             <img
-              src="/images/logo-framonpadel.jpg"
+              src="/images/logo.jpg"
               alt="Logo oficial de FramonPadel"
               className="w-full h-full object-cover object-top scale-105"
             />

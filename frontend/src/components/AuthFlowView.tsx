@@ -151,7 +151,7 @@ export function AuthFlowView({ googleConfigurado }: AuthFlowViewProps) {
                 <div className="md:mb-gutter-md flex flex-col items-center">
                   <div className="w-16 h-16 md:w-28 md:h-28 rounded-xl overflow-hidden bg-brand-gold shadow-lg ring-4 ring-light-surface-container flex items-center justify-center">
                     <img
-                      src="/images/logo-framonpadel.jpg"
+                      src="/images/logo.jpg"
                       alt="Logo oficial de FramonPadel"
                       className="w-full h-full object-cover object-top scale-105"
                     />
@@ -262,7 +262,7 @@ export function AuthFlowView({ googleConfigurado }: AuthFlowViewProps) {
                 <div className="hidden sm:block md:mb-gutter-md">
                   <div className="w-14 h-14 md:w-28 md:h-28 rounded-xl overflow-hidden bg-brand-gold shadow-lg ring-4 ring-light-surface-container flex items-center justify-center">
                     <img
-                      src="/images/logo-framonpadel.jpg"
+                      src="/images/logo.jpg"
                       alt="Logo oficial de FramonPadel"
                       className="w-full h-full object-cover object-top scale-105"
                     />

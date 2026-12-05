@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Documentación Técnica Exhaustiva — Reserva Pista Municipal de Pádel</title>
+  <title>Documentación Técnica Exhaustiva — FramonPadel (Cabeza de Framontanos)</title>
   <style>
     :root {
-      --primary: #059669;
-      --primary-dark: #047857;
-      --primary-soft: #ecfdf5;
-      --accent: #0284c7;
+      --primary: #795900;
+      --primary-dark: #402D00;
+      --primary-gold: #F5B800;
+      --primary-soft: #FFF8EC;
+      --accent: #006782;
       --bg: #f8fafc;
       --surface: #ffffff;
       --text: #0f172a;
@@ -39,7 +40,7 @@
     /* ================= PORTADA ================= */
     .cover {
       min-height: 100vh;
-      background: linear-gradient(135deg, #064e3b 0%, #047857 48%, #0f172a 100%);
+      background: linear-gradient(135deg, #261A00 0%, #5D450C 48%, #0f172a 100%);
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -55,7 +56,7 @@
       width: 540px;
       height: 540px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 70%);
+      background: radial-gradient(circle, rgba(245, 184, 0, 0.28), transparent 70%);
       top: -140px;
       right: -120px;
       pointer-events: none;
@@ -80,8 +81,9 @@
 
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(245, 184, 0, 0.18);
+      border: 1px solid rgba(245, 184, 0, 0.45);
+      color: #FFD98B;
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -91,8 +93,8 @@
     }
 
     .print-btn {
-      background: #ffffff;
-      color: #064e3b;
+      background: #F5B800;
+      color: #261A00;
       border: none;
       padding: 0.55rem 1.1rem;
       border-radius: 0.6rem;
@@ -115,8 +117,8 @@
 
     .cover-hero p.subtitle {
       font-size: 1.15rem;
-      color: #d1fae5;
-      max-width: 760px;
+      color: #FFEFD4;
+      max-width: 780px;
       margin: 0 0 2rem;
     }
 
@@ -128,9 +130,9 @@
     }
 
     .tech-pill {
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ecfdf5;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 217, 139, 0.3);
+      color: #FFF8EC;
       padding: 0.4rem 0.85rem;
       border-radius: 0.5rem;
       font-size: 0.86rem;
@@ -141,7 +143,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 1rem;
-      background: rgba(15, 23, 42, 0.35);
+      background: rgba(15, 23, 42, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 1rem;
       padding: 1.25rem 1.5rem;
@@ -152,7 +154,7 @@
       font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #a7f3d0;
+      color: #FFD98B;
       margin-bottom: 0.2rem;
     }
 
@@ -164,7 +166,7 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      border-bottom: 2px solid #34d399;
+      border-bottom: 2px solid #F5B800;
       padding-bottom: 0.2rem;
     }
 
@@ -253,7 +255,7 @@
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      border-bottom: 2px solid var(--primary-soft);
+      border-bottom: 2px solid #FFEFD4;
       padding-bottom: 0.65rem;
     }
 
@@ -264,10 +266,10 @@
       width: 2rem;
       height: 2rem;
       border-radius: 0.55rem;
-      background: var(--primary);
-      color: #ffffff;
+      background: var(--primary-gold);
+      color: #261A00;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
@@ -275,7 +277,7 @@
       margin: 1.65rem 0 0.65rem;
       font-size: 1.14rem;
       color: #0f172a;
-      border-left: 3px solid var(--primary);
+      border-left: 3px solid var(--primary-gold);
       padding-left: 0.65rem;
     }
 
@@ -317,16 +319,16 @@
     }
 
     .toc-grid a:hover {
-      border-color: var(--primary);
+      border-color: var(--primary-gold);
       background: var(--primary-soft);
       color: var(--primary-dark);
     }
 
     .toc-idx {
-      background: var(--primary);
-      color: #ffffff;
+      background: var(--primary-gold);
+      color: #261A00;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 0.15rem 0.48rem;
       border-radius: 0.4rem;
     }
@@ -385,8 +387,8 @@
     }
 
     .code-header .lang-tag {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
+      background: rgba(245, 184, 0, 0.2);
+      color: #FFD98B;
       padding: 0.1rem 0.45rem;
       border-radius: 0.3rem;
       font-weight: 700;
@@ -417,6 +419,7 @@
     .tok-num { color: #fbbf24; }
     .tok-fn { color: #38bdf8; }
     .tok-type { color: #2dd4bf; }
+    .tok-ann { color: #facc15; }
 
     /* Cajas informativas */
     .callout {
@@ -428,8 +431,8 @@
 
     .callout-info {
       background: var(--primary-soft);
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+      border: 1px solid #fde68a;
+      color: #402D00;
     }
 
     .callout-warn {
@@ -454,7 +457,7 @@
 
     .mini-card {
       border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
+      border-top: 4px solid var(--primary-gold);
       border-radius: 0.75rem;
       padding: 1rem;
       background: #f8fafc;
@@ -552,29 +555,30 @@
     </div>
 
     <div class="cover-inner cover-hero">
-      <h1>Sistema de Reserva de la Pista Municipal de Pádel</h1>
+      <h1>FramonPadel — Pista Municipal de Cabeza de Framontanos</h1>
       <p class="subtitle">
-        Guía técnica exhaustiva para mantenimiento y auditoría: arquitectura de capas, ciclo de vida
-        de datos, decisiones de diseño, control de concurrencia en PostgreSQL 16, modelo de seguridad
-        Google OIDC + JWT, hotspots críticos y deuda técnica conocida.
+        Guía técnica exhaustiva del estado actual del sistema: backend migrado a <strong>Java 21 + Spring Boot 3</strong>,
+        interfaz web <strong>React 18 (diseño Google Stitch)</strong>, control de concurrencia en <strong>PostgreSQL 16</strong>,
+        seguridad con <strong>Google OIDC + JWT Stateless</strong>, flujo de clave provisional, hotspots críticos y deuda técnica real.
       </p>
 
       <div class="tech-pills">
-        <span class="tech-pill">Node.js 22 + Express 4 + TypeScript 5</span>
-        <span class="tech-pill">React 18 + Vite 6 + Tailwind CSS</span>
-        <span class="tech-pill">PostgreSQL 16 (pg Pool)</span>
-        <span class="tech-pill">Google Sign-In OIDC + JWT Stateless</span>
+        <span class="tech-pill">Java 21 + Spring Boot 3.3.5</span>
+        <span class="tech-pill">Spring Security 6 + Spring Data JPA</span>
+        <span class="tech-pill">React 18 + Vite 6 + Tailwind CSS 3</span>
+        <span class="tech-pill">PostgreSQL 16 (HikariCP + Hibernate)</span>
+        <span class="tech-pill">Google Sign-In OIDC + JJWT 0.12.6</span>
         <span class="tech-pill">Docker Compose + Nginx 1.27</span>
       </div>
 
       <div class="cover-meta">
         <div>
           <span>Versión de auditoría</span>
-          <strong>1.1.0 (Código real verificado)</strong>
+          <strong>2.0.0 (Backend Spring Boot + UI Stitch)</strong>
         </div>
         <div>
           <span>Patrón arquitectónico</span>
-          <strong>REST Stateless + Capas (R-C-S-Repo)</strong>
+          <strong>REST Stateless en Capas (Controller-Service-Repo)</strong>
         </div>
         <div>
           <span>Persistencia</span>
@@ -589,8 +593,8 @@
       <a class="cover-cta" href="#indice">Ir al índice técnico ↓</a>
     </div>
 
-    <div class="cover-inner" style="font-size: 0.85rem; color: #a7f3d0;">
-      Documento autónomo (sin dependencias externas) — Orientado a desarrolladores y auditores del sistema.
+    <div class="cover-inner" style="font-size: 0.85rem; color: #FFD98B;">
+      Documento autónomo (sin dependencias externas) — Orientado a desarrolladores y auditores de FramonPadel.
     </div>
   </header>
 
@@ -602,10 +606,10 @@
         <li>
           <a href="#sec-1">1. Arquitectura y Flujo</a>
           <ul class="subnav">
-            <li><a href="#sec-1-1">Visión general y módulos</a></li>
+            <li><a href="#sec-1-1">Visión general y contenedores</a></li>
             <li><a href="#sec-1-2">Ciclo de vida de los datos</a></li>
             <li><a href="#sec-1-3">Diagrama de secuencia</a></li>
-            <li><a href="#sec-1-4">Gestión de estado</a></li>
+            <li><a href="#sec-1-4">Gestión de estado y UI Stitch</a></li>
           </ul>
         </li>
         <li>
@@ -619,8 +623,8 @@
         <li>
           <a href="#sec-3">3. Concurrencia y Errores</a>
           <ul class="subnav">
-            <li><a href="#sec-3-1">Asincronía y race conditions</a></li>
-            <li><a href="#sec-3-2">Memoria y recursos</a></li>
+            <li><a href="#sec-3-1">Concurrencia y race conditions</a></li>
+            <li><a href="#sec-3-2">Memoria JVM y recursos</a></li>
             <li><a href="#sec-3-3">Propagación de errores</a></li>
           </ul>
         </li>
@@ -628,8 +632,8 @@
           <a href="#sec-4">4. Seguridad y Acceso</a>
           <ul class="subnav">
             <li><a href="#sec-4-1">Superficie de exposición</a></li>
-            <li><a href="#sec-4-2">Autenticación y permisos</a></li>
-            <li><a href="#sec-4-3">Protección de datos</a></li>
+            <li><a href="#sec-4-2">Autenticación, JWT y permisos</a></li>
+            <li><a href="#sec-4-3">Secretos y clave provisional</a></li>
           </ul>
         </li>
         <li>
@@ -669,49 +673,47 @@
 
         <h3 id="sec-1-1">1.1 Visión general y conexión entre módulos</h3>
         <p>
-          El sistema está diseñado como una arquitectura <strong>cliente-servidor estrictamente desacoplada</strong>
-          desplegada en tres contenedores Docker dentro de la red bridge por defecto de Docker Compose
-          (<code>appreservaspadel_default</code>):
+          <strong>FramonPadel</strong> es una aplicación <strong>cliente-servidor estrictamente desacoplada</strong>
+          orquestada mediante Docker Compose en tres contenedores dentro de la red interna por defecto:
         </p>
         <ul>
-          <li><strong><code>padel_frontend</code> (Nginx 1.27 Alpine, puerto <code>8080 -&gt; 80</code>):</strong> sirve el bundle estático de React 18 compilado con Vite (<code>/usr/share/nginx/html</code>) y actúa como <strong>proxy inverso</strong> para <code>/api/</code> hacia <code>http://backend:4000/api/</code>. Esto elimina problemas de CORS en despliegue estándar y permite servir una SPA con <code>try_files $uri $uri/ /index.html</code>.</li>
-          <li><strong><code>padel_backend</code> (Node.js 22 Alpine, puerto <code>4000</code>):</strong> servidor Express 4 compilado desde TypeScript estricto. Organizado en 4 capas unidireccionales:
-            <code>routes/</code> → <code>controllers/</code> → <code>services/</code> → <code>repositories/</code>, apoyadas por <code>middlewares/</code>, <code>utils/</code> y <code>config/</code>. Ninguna capa salta a otra (los controladores nunca ejecutan SQL; los repositorios nunca conocen Express).</li>
-          <li><strong><code>padel_postgres</code> (PostgreSQL 16 Alpine, puerto <code>5432</code>):</strong> única fuente de verdad del sistema, con persistencia en el volumen Docker <code>pgdata</code>. El arranque del backend está bloqueado mediante <code>depends_on: condition: service_healthy</code> hasta que <code>pg_isready</code> confirma disponibilidad.</li>
-          <li><strong>Servicios externos (Google Identity):</strong> el navegador interactúa con Google Identity Services (<code>@react-oauth/google</code>) para obtener un <code>idToken</code> OIDC; el backend descarga y cachea internamente las claves públicas JWKS de Google mediante <code>google-auth-library</code> para validar dicho token.</li>
+          <li><strong><code>padel_frontend</code> (Nginx 1.27 Alpine, puerto <code>8080 -&gt; 80</code>):</strong> sirve el bundle estático de React 18 compilado con Vite 6 y TypeScript 5 (<code>/usr/share/nginx/html</code>) y actúa como <strong>proxy inverso</strong> reenviando <code>/api/</code> hacia <code>http://backend:4000/api/</code>. Soporta SPA mediante <code>try_files $uri $uri/ /index.html</code>.</li>
+          <li><strong><code>padel_backend</code> (Eclipse Temurin JRE 21 Alpine, puerto <code>4000</code>):</strong> API REST en <strong>Java 21 + Spring Boot 3.3.5</strong> (Tomcat embebido). Organizada en el paquete <code>com.padel.reservas</code> en capas estrictas:
+            <code>controller</code> → <code>service</code> → <code>repository</code> (Spring Data JPA), apoyadas por <code>entity</code>, <code>dto</code> (Java Records), <code>config</code> (Spring Security + filtro JWT) y <code>exception</code> (<code>@RestControllerAdvice</code>).</li>
+          <li><strong><code>padel_postgres</code> (PostgreSQL 16 Alpine, puerto <code>5432</code>):</strong> única fuente de verdad persistente mediante el volumen Docker <code>pgdata</code> e inicializada con <code>db/init.sql</code>. El backend espera a que <code>pg_isready</code> reporte <code>service_healthy</code> antes de arrancar.</li>
+          <li><strong>Google Identity Services (OIDC):</strong> el cliente web obtiene un <code>idToken</code> de Google mediante <code>@react-oauth/google</code>; el backend verifica criptográficamente su firma, emisor y audiencia (<code>GOOGLE_CLIENT_ID</code>) con <code>GoogleIdTokenVerifier</code> de <code>com.google.api-client</code>.</li>
         </ul>
 
         <h3 id="sec-1-2">1.2 Ciclo de vida completo de los datos (Entrada → Validación → Transformación → Salida)</h3>
         <p>
-          Trazamos el recorrido exacto de la operación más crítica del sistema: <strong>crear una reserva</strong>
-          (<code>POST /api/reservas</code>) cuando un vecino pulsa «Reservar pista» en <code>SlotGrid.tsx</code>:
+          Recorrido exacto de la operación crítica del sistema: <strong>crear una reserva</strong>
+          (<code>POST /api/reservas</code>) cuando un vecino confirma un tramo en <code>CalendarioView.tsx</code> + <code>ConfirmModal.tsx</code>:
         </p>
         <ol>
-          <li><strong>Entrada (Cliente → Proxy → Express):</strong> <code>App.tsx</code> invoca <code>api.crearReserva(fecha, hora)</code> en <code>frontend/src/services/api.ts</code>. La función <code>request()</code> lee el JWT de <code>localStorage['padel_jwt_token']</code>, adjunta <code>Authorization: Bearer &lt;jwt&gt;</code> y envía <code>POST /api/reservas</code> con cuerpo <code>{"fecha":"2026-11-29","hora":"18:00"}</code>. Nginx reenvía la petición a <code>backend:4000</code>.</li>
-          <li><strong>Filtros globales (<code>app.ts</code>):</strong> la petición atraviesa <code>helmet()</code> (cabeceras de seguridad), <code>cors()</code> (validación de <code>Origin</code> contra <code>env.corsOrigins</code>) y <code>express.json({ limit: '100kb' })</code>.</li>
-          <li><strong>Autenticación (<code>middlewares/authMiddleware.ts</code>):</strong> <code>requireAuth</code> extrae el Bearer token, ejecuta <code>jwt.verify(token, env.jwtSecret)</code> y adjunta <code>req.user = { id, correo, nombre }</code>. Si falla, corta el flujo con <code>next(AppError(..., 401))</code>.</li>
-          <li><strong>Despacho HTTP (<code>controllers/reservaController.ts</code>):</strong> <code>reservaController.crear</code> extrae <code>fecha</code> y <code>hora</code> de <code>req.body</code> y delega en <code>reservaService.crearReserva(req.user.id, fecha, hora)</code>.</li>
-          <li><strong>Validación de formato y negocio (<code>services/reservaService.ts</code> + <code>utils/</code>):</strong>
+          <li><strong>Entrada (Cliente → Nginx → Tomcat):</strong> <code>App.tsx</code> llama a <code>api.crearReserva(fecha, hora)</code> en <code>frontend/src/services/api.ts</code>. La función <code>request()</code> lee el JWT desde <code>getStoredToken()</code> (priorizando <code>localStorage['padel_jwt_token']</code>), añade <code>Authorization: Bearer &lt;jwt&gt;</code> y envía <code>POST /api/reservas</code> con <code>{"fecha":"2026-12-06","hora":"18:00"}</code>. Nginx proxifica a <code>backend:4000</code>.</li>
+          <li><strong>Cadena de filtros Spring Security (<code>SecurityConfig</code> + <code>JwtAuthenticationFilter</code>):</strong> evalúa CORS (<code>CORS_ORIGIN</code>), mantiene política <code>SessionCreationPolicy.STATELESS</code> (CSRF desactivado) y ejecuta <code>JwtAuthenticationFilter</code> (<code>OncePerRequestFilter</code>). Este extrae el Bearer token, lo valida con <code>JwtService.extraerUsuarioDesdeToken()</code> y registra un <code>UsuarioAutenticado(id, correo, nombre)</code> en <code>SecurityContextHolder</code>. Si falta o es inválido, el <code>AuthenticationEntryPoint</code> responde HTTP <code>401</code> con JSON estándar <code>{"error": "..."}</code>.</li>
+          <li><strong>Despacho HTTP y validación declarativa (<code>ReservaController</code>):</strong> recibe <code>@Valid @RequestBody CrearReservaRequest</code> y el <code>@AuthenticationPrincipal UsuarioAutenticado</code>, delegando en <code>reservaService.crearReserva(...)</code>.</li>
+          <li><strong>Validación de negocio (<code>ReservaService</code>):</strong>
             <ul>
-              <li><code>validarFecha(fechaRaw)</code> comprueba regex <code>YYYY-MM-DD</code> y valida contra desbordamiento de calendario con <code>Date.UTC</code> (rechaza <code>2026-02-30</code>).</li>
-              <li><code>validarHora(horaRaw)</code> comprueba regex estricta <code>HH:MM</code> (00:00–23:59).</li>
-              <li><code>esTramoValido(hora)</code> verifica que <code>hora</code> coincida con el inicio exacto de uno de los tramos calculados por <code>obtenerTramosConfigurados()</code>.</li>
-              <li><code>esFechaHoraPasada(fecha, hora)</code> compara el tramo contra la fecha/hora actual calculada en <code>env.timezone</code> (<code>Europe/Madrid</code>).</li>
+              <li><code>parsearFecha()</code> valida regex <code>^\d{4}-\d{2}-\d{2}$</code> y parsea con <code>LocalDate.parse</code> (rechazando fechas inexistentes).</li>
+              <li><code>parsearHora()</code> valida regex <code>^([01]\d|2[0-3]):[0-5]\d$</code> y parsea con <code>LocalTime.parse</code>.</li>
+              <li><code>esTramoConfigurado(hora)</code> comprueba que la hora coincida exactamente con uno de los bloques generados entre <code>OPENING_TIME</code> y <code>CLOSING_TIME</code> con paso <code>SLOT_DURATION_MINUTES</code>.</li>
+              <li><code>esFechaHoraPasada(fecha, hora)</code> compara contra <code>ZonedDateTime.now(ZoneId.of(timezone))</code> (por defecto <code>Europe/Madrid</code>).</li>
             </ul>
           </li>
-          <li><strong>Persistencia atómica (<code>repositories/reservaRepository.ts</code>):</strong> <code>reservaRepository.create</code> ejecuta <code>INSERT INTO reservas (usuario_id, fecha, hora) VALUES ($1, $2::date, $3::time) RETURNING id, usuario_id, TO_CHAR(fecha, 'YYYY-MM-DD') AS fecha, TO_CHAR(hora, 'HH24:MI') AS hora</code>. Si existe colisión con <code>reserva_unica UNIQUE (fecha, hora)</code>, PostgreSQL aborta con <code>SQLState 23505</code> y el repositorio lanza <code>AppError(..., 409)</code>.</li>
-          <li><strong>Transformación y Salida:</strong> El controlador responde HTTP <code>201 Created</code> con <code>{"mensaje":"Reserva confirmada correctamente.","reserva":{...}}</code>. En el frontend, <code>App.tsx</code> muestra el banner verde y lanza <code>Promise.all([cargarDisponibilidad(fecha), cargarMisReservas()])</code> para sincronizar la vista.</li>
+          <li><strong>Persistencia atómica (<code>ReservaRepository</code> + PostgreSQL):</strong> dentro de <code>@Transactional</code>, el servicio invoca <code>reservaRepository.saveAndFlush(nuevaReserva)</code>. El <code>flush</code> inmediato fuerza el <code>INSERT</code> antes de salir del método para capturar cualquier <code>DataIntegrityViolationException</code> (violación de <code>reserva_unica UNIQUE (fecha, hora)</code>, SQLState <code>23505</code>) y traducirla a <code>ApiException(HttpStatus.CONFLICT, ...)</code> (HTTP <code>409</code>).</li>
+          <li><strong>Transformación y Salida:</strong> <code>ReservaController</code> devuelve HTTP <code>201 Created</code> con <code>CrearReservaResponse</code> (<code>{"mensaje":"Reserva confirmada correctamente.","reserva":{...}}</code>). En React, <code>App.tsx</code> muestra el feedback visual y ejecuta <code>Promise.all([cargarDisponibilidad(fecha), cargarMisReservas()])</code>.</li>
         </ol>
 
-        <h3 id="sec-1-3">1.3 Diagrama de secuencia (Login Google OIDC + Reserva concurrente)</h3>
+        <h3 id="sec-1-3">1.3 Diagrama de secuencia (Login Google OIDC + Clave provisional + Reserva concurrente)</h3>
         <div class="diagram-box">
-          <svg viewBox="0 0 920 430" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de secuencia de login y reserva">
+          <svg viewBox="0 0 920 465" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de secuencia de login y reserva">
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a" />
               </marker>
               <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D" />
               </marker>
               <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
@@ -719,14 +721,14 @@
             </defs>
 
             <!-- Actores -->
-            <rect x="20" y="14" width="140" height="38" rx="8" fill="#0284c7" />
+            <rect x="16" y="14" width="148" height="38" rx="8" fill="#795900" />
             <text x="90" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui">SPA React / Android</text>
 
-            <rect x="210" y="14" width="130" height="38" rx="8" fill="#475569" />
-            <text x="275" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui">Nginx Proxy :8080</text>
+            <rect x="205" y="14" width="136" height="38" rx="8" fill="#475569" />
+            <text x="273" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui">Nginx Proxy :8080</text>
 
-            <rect x="390" y="14" width="160" height="38" rx="8" fill="#059669" />
-            <text x="470" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui">API Express :4000</text>
+            <rect x="382" y="14" width="176" height="38" rx="8" fill="#15803D" />
+            <text x="470" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui">Spring Boot 3 :4000</text>
 
             <rect x="600" y="14" width="130" height="38" rx="8" fill="#d97706" />
             <text x="665" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui">PostgreSQL 16</text>
@@ -735,54 +737,57 @@
             <text x="835" y="38" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="system-ui">Google OIDC</text>
 
             <!-- Líneas de vida -->
-            <line x1="90" y1="52" x2="90" y2="415" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
-            <line x1="275" y1="52" x2="275" y2="415" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
-            <line x1="470" y1="52" x2="470" y2="415" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
-            <line x1="665" y1="52" x2="665" y2="415" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
-            <line x1="835" y1="52" x2="835" y2="415" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
+            <line x1="90" y1="52" x2="90" y2="450" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
+            <line x1="273" y1="52" x2="273" y2="450" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
+            <line x1="470" y1="52" x2="470" y2="450" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
+            <line x1="665" y1="52" x2="665" y2="450" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
+            <line x1="835" y1="52" x2="835" y2="450" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5" />
 
             <!-- Bloque 1: Login -->
-            <rect x="12" y="66" width="896" height="135" rx="8" fill="#eef2ff" fill-opacity="0.55" stroke="#c7d2fe" />
-            <text x="24" y="84" fill="#3730a3" font-size="11" font-weight="700" font-family="system-ui">FASE A — Autenticación Stateless (POST /api/auth/google)</text>
+            <rect x="12" y="66" width="896" height="165" rx="8" fill="#eef2ff" fill-opacity="0.55" stroke="#c7d2fe" />
+            <text x="24" y="84" fill="#3730a3" font-size="11" font-weight="700" font-family="system-ui">FASE A — Autenticación Google OIDC + Clave Provisional en Frontend</text>
 
             <line x1="90" y1="102" x2="465" y2="102" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
             <text x="275" y="96" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">1. POST /api/auth/google { idToken } (vía Nginx)</text>
 
-            <line x1="470" y1="126" x2="830" y2="126" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-            <text x="650" y="120" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">2. verifyIdToken(idToken, GOOGLE_CLIENT_ID)</text>
+            <line x1="470" y1="128" x2="830" y2="128" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+            <text x="650" y="122" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">2. GoogleIdTokenVerifier.verify(idToken)</text>
 
-            <line x1="470" y1="154" x2="660" y2="154" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-            <text x="565" y="148" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">3. UPSERT usuarios (correo, nombre)</text>
+            <line x1="470" y1="156" x2="660" y2="156" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+            <text x="565" y="150" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">3. findByCorreo + save (JPA usuarios)</text>
 
-            <line x1="470" y1="184" x2="95" y2="184" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-green)" />
-            <text x="280" y="178" text-anchor="middle" fill="#065f46" font-size="11" font-weight="600" font-family="ui-monospace">4. 200 OK { token: JWT(7d), usuario } → localStorage</text>
+            <line x1="470" y1="184" x2="95" y2="184" stroke="#15803D" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-green)" />
+            <text x="280" y="178" text-anchor="middle" fill="#14532D" font-size="11" font-weight="600" font-family="ui-monospace">4. 200 OK { token: JWT(7d), usuario } → localStorage</text>
+
+            <rect x="26" y="196" width="215" height="24" rx="5" fill="#FFF8EC" stroke="#F5B800" />
+            <text x="133" y="212" text-anchor="middle" fill="#402D00" font-size="10.5" font-weight="600" font-family="system-ui">Paso 2 UI: validar clave provisional</text>
 
             <!-- Bloque 2: Reserva -->
-            <rect x="12" y="216" width="896" height="190" rx="8" fill="#ecfdf5" fill-opacity="0.55" stroke="#a7f3d0" />
-            <text x="24" y="234" fill="#065f46" font-size="11" font-weight="700" font-family="system-ui">FASE B — Reserva con Control de Concurrencia (POST /api/reservas)</text>
+            <rect x="12" y="246" width="896" height="196" rx="8" fill="#ecfdf5" fill-opacity="0.55" stroke="#a7f3d0" />
+            <text x="24" y="264" fill="#14532D" font-size="11" font-weight="700" font-family="system-ui">FASE B — Reserva con Control de Concurrencia (POST /api/reservas)</text>
 
-            <line x1="90" y1="256" x2="270" y2="256" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-            <text x="180" y="250" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">5. Bearer JWT + {fecha, hora}</text>
+            <line x1="90" y1="286" x2="268" y2="286" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+            <text x="178" y="280" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">5. Bearer JWT + {fecha, hora}</text>
 
-            <line x1="275" y1="274" x2="465" y2="274" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-            <text x="370" y="268" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">6. proxy_pass → requireAuth + validar</text>
+            <line x1="273" y1="306" x2="465" y2="306" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+            <text x="369" y="300" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">6. JwtFilter + validar fecha/tramo/pasado</text>
 
-            <line x1="470" y1="304" x2="660" y2="304" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
-            <text x="565" y="298" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">7. INSERT reservas (UNIQUE fecha,hora)</text>
+            <line x1="470" y1="336" x2="660" y2="336" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrow)" />
+            <text x="565" y="330" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">7. saveAndFlush() → INSERT (UNIQUE fecha,hora)</text>
 
-            <line x1="665" y1="336" x2="475" y2="336" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-green)" />
-            <text x="570" y="330" text-anchor="middle" fill="#065f46" font-size="11" font-family="ui-monospace">8a. OK → RETURNING → 201 Created</text>
+            <line x1="665" y1="368" x2="475" y2="368" stroke="#15803D" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-green)" />
+            <text x="570" y="362" text-anchor="middle" fill="#14532D" font-size="11" font-family="ui-monospace">8a. OK → 201 Created { mensaje, reserva }</text>
 
-            <line x1="665" y1="366" x2="475" y2="366" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)" />
-            <text x="570" y="360" text-anchor="middle" fill="#991b1b" font-size="11" font-family="ui-monospace">8b. Colisión SQLState 23505 → 409 Conflict</text>
+            <line x1="665" y1="398" x2="475" y2="398" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)" />
+            <text x="570" y="392" text-anchor="middle" fill="#991b1b" font-size="11" font-family="ui-monospace">8b. DataIntegrityViolation (23505) → 409 Conflict</text>
 
-            <line x1="470" y1="392" x2="95" y2="392" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)" />
-            <text x="280" y="386" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">9. Respuesta JSON + recarga disponibilidad en UI</text>
+            <line x1="470" y1="426" x2="95" y2="426" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)" />
+            <text x="280" y="420" text-anchor="middle" fill="#0f172a" font-size="11" font-family="ui-monospace">9. Respuesta JSON + recarga disponibilidad y mis reservas</text>
           </svg>
-          <div class="diagram-caption">Figura 1 — Flujo completo de autenticación OIDC/JWT y reserva atómica con resolución de conflictos por unicidad.</div>
+          <div class="diagram-caption">Figura 1 — Flujo completo de autenticación OIDC/JWT, puerta de clave provisional y reserva atómica con Spring Boot 3 y PostgreSQL 16.</div>
         </div>
 
-        <h3 id="sec-1-4">1.4 Gestión de estado: componentes <em>stateless</em> vs. con estado</h3>
+        <h3 id="sec-1-4">1.4 Gestión de estado y arquitectura visual del Frontend (Google Stitch)</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -790,27 +795,35 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Backend Express</strong> (<code>padel_backend</code>)</td>
+                <td><strong>Backend Spring Boot</strong> (<code>padel_backend</code>)</td>
                 <td><span class="tag tag-stateless">Stateless</span></td>
-                <td>No guarda sesiones en RAM ni archivos en disco. El único recurso vivo en proceso es el pool TCP <code>pg.Pool</code> (y la caché efímera de certificados JWKS dentro de <code>OAuth2Client</code>). Puede reiniciarse o replicarse horizontalmente sin afectar a los usuarios conectados.</td>
+                <td>Sin sesiones HTTP ni archivos locales (<code>SessionCreationPolicy.STATELESS</code>). Mantiene en memoria únicamente el pool JDBC <strong>HikariCP</strong> y la caché interna de certificados públicos de Google dentro de <code>GoogleIdTokenVerifier</code>.</td>
               </tr>
               <tr>
                 <td><strong>Nginx Frontend</strong> (<code>padel_frontend</code>)</td>
                 <td><span class="tag tag-stateless">Stateless</span></td>
-                <td>Sirve exclusivamente activos inmutables generados en build time (<code>dist/</code>) y proxifica <code>/api/</code>.</td>
+                <td>Sirve los archivos estáticos compilados por Vite (<code>dist/</code>) y proxifica <code>/api/</code> hacia <code>backend:4000</code>.</td>
               </tr>
               <tr>
                 <td><strong>PostgreSQL 16</strong> (<code>padel_postgres</code>)</td>
                 <td><span class="tag tag-stateful">Stateful</span></td>
-                <td>Único almacén persistente del sistema (volumen Docker <code>pgdata</code>). Muta únicamente mediante <code>UPSERT</code> en <code>usuarios</code> e <code>INSERT</code>/<code>DELETE</code> en <code>reservas</code>.</td>
+                <td>Único almacén persistente (volumen Docker <code>pgdata</code>). Muta mediante alta/actualización de <code>usuarios</code> e <code>INSERT</code>/<code>DELETE</code> en <code>reservas</code>.</td>
               </tr>
               <tr>
                 <td><strong>Navegador (React + localStorage)</strong></td>
                 <td><span class="tag tag-stateful">Stateful (Cliente)</span></td>
-                <td><code>localStorage['padel_jwt_token']</code> persiste el JWT entre recargas. En memoria React: <code>AuthProvider</code> mantiene <code>usuario</code> y <code>cargandoAuth</code>; <code>App.tsx</code> mantiene <code>pestana</code>, <code>fecha</code>, <code>disponibilidad</code>, <code>misReservas</code>, estados de carga/bloqueo (<code>procesandoHora</code>, <code>cancelandoId</code>) y <code>feedback</code>.</td>
+                <td><code>localStorage['padel_jwt_token']</code> persiste el JWT y <code>localStorage['framonpadel_clave_validada']</code> guarda si el vecino superó el paso de clave provisional. En memoria React: <code>AuthProvider</code> gestiona <code>usuario</code>, <code>cargandoAuth</code> y <code>claveValidada</code>; <code>App.tsx</code> gestiona <code>vista</code> (<code>calendario</code> | <code>mis-reservas</code> | <code>normas</code>), <code>fecha</code>, <code>disponibilidad</code>, <code>misReservas</code>, <code>reservando</code>, <code>cancelandoId</code> y <code>feedback</code>.</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Diseño Google Stitch (FramonPadel):</strong> la interfaz adopta una paleta personalizada en <code>tailwind.config.js</code>
+          (<code>brand-gold #F5B800</code>, <code>brand-espresso #261A00</code>, <code>canvas-backdrop #E3EAF0</code>), tipografías
+          <em>Wix Madefor Display</em>, <em>Instrument Sans</em> y <em>Red Hat Mono</em>, e iconos <em>Material Symbols Outlined</em>.
+          En móvil (<code>&lt; 768px</code>) el shell se bloquea en <code>100dvh</code> sin scroll global para ofrecer experiencia de app nativa;
+          el flujo de acceso (<code>AuthFlowView.tsx</code>) unifica el login con Google y la clave provisional sobre una tarjeta dividida con portada del pueblo.
         </div>
       </section>
 
@@ -822,72 +835,77 @@
 
         <h3 id="sec-2-1">2.1 Explicación del «Porqué» de cada decisión clave</h3>
 
-        <h4>A. Prevención de reservas dobles mediante <code>UNIQUE (fecha, hora)</code> + captura de <code>23505</code></h4>
+        <h4>A. Prevención de reservas dobles mediante <code>UNIQUE (fecha, hora)</code> + <code>saveAndFlush()</code></h4>
         <p>
-          <strong>Alternativa descartada:</strong> hacer un <code>SELECT COUNT(*)</code> previo y después un <code>INSERT</code> desde Node.js.
-          Ese patrón sufre una vulnerabilidad clásica <strong>TOCTOU</strong> (<em>Time-Of-Check to Time-Of-Use</em>): dos peticiones
-          simultáneas leerían <code>0</code> y ambas insertarían una reserva duplicada.
-          <strong>Enfoque elegido:</strong> delegar la atomicidad al índice único B-Tree de PostgreSQL y traducir el código
-          <code>SQLState 23505</code> directamente a HTTP <code>409 Conflict</code> en una única ida y vuelta a BD:
+          <strong>Alternativa descartada:</strong> consultar primero si existe una reserva y luego insertar. Ese patrón sufre
+          una vulnerabilidad clásica <strong>TOCTOU</strong> (<em>Time-Of-Check to Time-Of-Use</em>) bajo peticiones simultáneas.
+          <strong>Enfoque elegido:</strong> delegar la atomicidad al índice único B-Tree de PostgreSQL (<code>CONSTRAINT reserva_unica UNIQUE (fecha, hora)</code>)
+          y forzar el <code>INSERT</code> inmediato dentro del método transaccional mediante <code>saveAndFlush()</code> para capturar
+          <code>DataIntegrityViolationException</code> y responder HTTP <code>409 Conflict</code>:
         </p>
         <div class="code-block">
-          <div class="code-header"><span>backend/src/repositories/reservaRepository.ts</span><span class="lang-tag">TypeScript</span></div>
-          <pre><code class="lang-ts">async create(usuarioId: number, fecha: string, hora: string): Promise&lt;Reserva&gt; {
-  try {
-    const result = await pool.query&lt;Reserva&gt;(
-      `INSERT INTO reservas (usuario_id, fecha, hora)
-       VALUES ($1, $2::date, $3::time)
-       RETURNING id, usuario_id,
-         TO_CHAR(fecha, 'YYYY-MM-DD') AS fecha,
-         TO_CHAR(hora, 'HH24:MI') AS hora`,
-      [usuarioId, fecha, hora]
+          <div class="code-header"><span>backend/src/main/java/com/padel/reservas/service/ReservaService.java</span><span class="lang-tag">Java</span></div>
+          <pre><code class="lang-java">Reserva nuevaReserva = new Reserva(usuario, fecha, hora);
+
+try {
+    // saveAndFlush fuerza el INSERT inmediato para capturar la violación UNIQUE (23505) aquí
+    Reserva guardada = reservaRepository.saveAndFlush(nuevaReserva);
+    return new ReservaResponse(
+            guardada.getId(),
+            usuario.getId(),
+            guardada.getFecha().format(FORMATO_FECHA),
+            guardada.getHora().format(FORMATO_HORA),
+            null,
+            null
     );
-    return result.rows[0];
-  } catch (error) {
-    const pgError = error as PgError;
-    // 23505 = unique_violation en PostgreSQL (restricción reserva_unica)
-    if (pgError.code === '23505') {
-      throw new AppError('La pista ya está reservada en esa fecha y hora.', 409);
-    }
-    throw error;
-  }
+} catch (DataIntegrityViolationException ex) {
+    throw new ApiException(
+            HttpStatus.CONFLICT,
+            "La pista ya está reservada en esa fecha y hora."
+    );
 }</code></pre>
         </div>
 
-        <h4>B. Formateo de <code>DATE</code> y <code>TIME</code> en SQL con <code>TO_CHAR</code></h4>
+        <h4>B. Hibernate en modo <code>ddl-auto=validate</code>, <code>open-in-view=false</code> y <code>JOIN FETCH</code></h4>
         <p>
-          <strong>Por qué:</strong> el driver <code>node-postgres</code> convierte por defecto las columnas <code>DATE</code> en objetos
-          <code>Date</code> de JavaScript usando la zona horaria del proceso Node. Al serializar a JSON con <code>.toISOString()</code>,
-          una fecha como <code>2026-11-29</code> puede desplazarse a <code>2026-11-28T23:00:00.000Z</code> en entornos CET/CEST.
-          Usando <code>TO_CHAR(fecha, 'YYYY-MM-DD')</code> y <code>TO_CHAR(hora, 'HH24:MI')</code> en SQL, el backend recibe y transmite
-          cadenas literales deterministas sin ambigüedad de zona horaria.
+          <strong>Por qué:</strong> el esquema relacional se controla exclusivamente en <code>db/init.sql</code>; configurar
+          <code>spring.jpa.hibernate.ddl-auto=validate</code> impide que Hibernate altere tablas por accidente y falla rápido al arrancar si
+          las entidades divergen de PostgreSQL. Además, desactivar OSIV (<code>spring.jpa.open-in-view=false</code>) evita mantener conexiones
+          de BD abiertas durante la serialización JSON, y <code>ReservaRepository</code> utiliza consultas JPQL con <code>JOIN FETCH r.usuario</code>
+          para traer el titular de cada reserva en una sola consulta SQL (cero problemas N+1 y cero <code>LazyInitializationException</code>).
         </p>
 
-        <h4>C. Cálculo de tramos y tiempo actual con <code>Intl.DateTimeFormat</code> nativo</h4>
+        <h4>C. Cálculo de tramos horarios y fechas pasadas con <code>java.time</code> + <code>ZoneId</code></h4>
         <p>
-          <strong>Por qué:</strong> los contenedores Alpine Linux corren en UTC, mientras que la pista municipal opera en
-          <code>Europe/Madrid</code> (con cambios de horario verano/invierno CET/CEST). En lugar de añadir librerías pesadas como
-          <code>moment-timezone</code> o <code>luxon</code>, <code>backend/src/utils/slots.ts</code> usa el API estándar ICU de Node 22
-          (<code>Intl.DateTimeFormat('en-GB', { timeZone: env.timezone }).formatToParts()</code>), garantizando cero dependencias extra
-          y manejo automático de DST:
+          <strong>Por qué:</strong> los contenedores Alpine Linux ejecutan la JVM en UTC, mientras que la pista municipal opera en
+          <code>Europe/Madrid</code> (con cambios de horario CET/CEST). <code>ReservaService</code> utiliza exclusivamente la API estándar
+          <code>java.time</code> (<code>LocalDate</code>, <code>LocalTime</code>, <code>ZonedDateTime.now(zonaHoraria)</code>), sin dependencias
+          externas y sin desplazamientos de zona horaria al serializar fechas como cadenas <code>yyyy-MM-dd</code> y <code>HH:mm</code>:
         </p>
         <div class="code-block">
-          <div class="code-header"><span>backend/src/utils/slots.ts</span><span class="lang-tag">TypeScript</span></div>
-          <pre><code class="lang-ts">export function esFechaHoraPasada(fecha: string, hora: string): boolean {
-  const { fechaActual, horaActual } = obtenerFechaHoraActualEnZona();
-  if (fecha &lt; fechaActual) return true;
-  if (fecha &gt; fechaActual) return false;
-  // Si es hoy, comparamos minutos totales (evita errores lexicográficos si faltan ceros)
-  return toMinutes(hora) &lt;= toMinutes(horaActual);
+          <div class="code-header"><span>backend/src/main/java/com/padel/reservas/service/ReservaService.java</span><span class="lang-tag">Java</span></div>
+          <pre><code class="lang-java">private boolean esFechaHoraPasada(LocalDate fecha, LocalTime hora) {
+    ZonedDateTime ahoraEnZona = ZonedDateTime.now(zonaHoraria);
+    LocalDate hoy = ahoraEnZona.toLocalDate();
+    LocalTime horaActual = ahoraEnZona.toLocalTime();
+
+    if (fecha.isBefore(hoy)) {
+        return true;
+    }
+    if (fecha.isAfter(hoy)) {
+        return false;
+    }
+    return !hora.isAfter(horaActual);
 }</code></pre>
         </div>
 
-        <h4>D. Intercambio Google ID Token → JWT propio (en lugar de validar con Google en cada petición)</h4>
+        <h4>D. Intercambio Google ID Token → JWT propio (HS256 derivado con SHA-256)</h4>
         <p>
-          <strong>Por qué:</strong> verificar el <code>idToken</code> de Google solo una vez en <code>POST /api/auth/google</code> y emitir
-          un JWT propio (<code>7d</code>) ofrece tres ventajas críticas: (1) el token de Google caduca a la hora y obligaría a re-autenticar
-          constantemente; (2) desacopla la latencia de cada endpoint de la disponibilidad de los servidores de Google; y (3) permite que
-          la futura <strong>app nativa Android</strong> use exactamente el mismo contrato REST enviando el ID Token obtenido con Credential Manager.
+          <strong>Por qué:</strong> validar el <code>idToken</code> de Google solo una vez en <code>POST /api/auth/google</code> y emitir
+          un JWT propio (por defecto 7 días = <code>604800000</code> ms) evita depender de la latencia de Google en cada petición y mantiene
+          el contrato listo para una futura <strong>app nativa Android</strong>. En <code>JwtService</code>, el secreto <code>JWT_SECRET</code>
+          se pasa por <code>SHA-256</code> para garantizar siempre una clave HMAC de exactamente 256 bits compatible con JJWT 0.12.6, sin fallar
+          por claves demasiado cortas.
         </p>
 
         <h3 id="sec-2-2">2.2 Dependencias clave y análisis de impacto ante fallo</h3>
@@ -898,34 +916,34 @@
             </thead>
             <tbody>
               <tr>
-                <td><code>pg</code> (^8.13.1)</td>
+                <td><code>spring-boot-starter-data-jpa</code> + <code>postgresql</code></td>
                 <td>Backend</td>
-                <td>Driver nativo y pool de conexiones TCP con PostgreSQL 16.</td>
-                <td><code>/api/health</code> devuelve <code>503</code>; todas las operaciones de lectura/escritura fallan con <code>500</code> tras 5s de timeout.</td>
+                <td>ORM Hibernate, repositorios JPA y pool JDBC HikariCP sobre PostgreSQL 16.</td>
+                <td><code>/api/health</code> devuelve <code>503</code>; cualquier operación contra BD responde <code>500</code>. Si el esquema no coincide al arrancar, <code>ddl-auto=validate</code> aborta el inicio.</td>
               </tr>
               <tr>
-                <td><code>google-auth-library</code> (^9.15.0)</td>
+                <td><code>google-api-client</code> (2.7.0)</td>
                 <td>Backend</td>
-                <td>Verifica firma RS256, <code>aud</code>, <code>iss</code>, <code>iat</code> y <code>exp</code> de los Google ID Tokens descargando JWKS.</td>
-                <td>Bloquea nuevos inicios de sesión (<code>401</code>). Los usuarios que ya tienen un JWT válido siguen operando con normalidad.</td>
+                <td>Verifica firma criptográfica, emisor, caducidad y audiencia (<code>GOOGLE_CLIENT_ID</code>) del ID Token de Google.</td>
+                <td>Impide nuevos inicios de sesión (<code>401</code>). Los usuarios que ya poseen un JWT vigente continúan operando con normalidad.</td>
               </tr>
               <tr>
-                <td><code>jsonwebtoken</code> (^9.0.2)</td>
+                <td><code>jjwt</code> (0.12.6)</td>
                 <td>Backend</td>
-                <td>Firma (HS256) y valida tokens de sesión stateless.</td>
-                <td>Si <code>JWT_SECRET</code> cambia entre reinicios, todos los tokens emitidos anteriormente quedan invalidados (<code>401</code>).</td>
+                <td>Emisión y verificación de tokens JWT HS256 con claims <code>id</code>, <code>correo</code> y <code>nombre</code>.</td>
+                <td>Cambiar <code>JWT_SECRET</code> invalida todas las sesiones activas (<code>401</code>), forzando nuevo login con Google.</td>
               </tr>
               <tr>
-                <td><code>express</code> (^4.21.2), <code>helmet</code>, <code>cors</code></td>
+                <td><code>spring-boot-starter-security</code> + <code>validation</code></td>
                 <td>Backend</td>
-                <td>Enrutado HTTP, cabeceras de seguridad y control de orígenes cruzados.</td>
-                <td>Mala configuración de <code>CORS_ORIGIN</code> bloquea llamadas directas desde navegadores en otros dominios (no afecta a proxy Nginx).</td>
+                <td>Cadena de filtros stateless, CORS, protección de rutas y validación <code>@Valid</code> en DTOs.</td>
+                <td>Un error en <code>CORS_ORIGIN</code> bloquea peticiones cross-origin desde navegadores (no afecta cuando pasan por el proxy de Nginx en mismo origen).</td>
               </tr>
               <tr>
                 <td><code>@react-oauth/google</code> (^0.12.1)</td>
                 <td>Frontend</td>
-                <td>Carga el script GIS de Google y renderiza el botón oficial de inicio de sesión.</td>
-                <td>Si falta <code>VITE_GOOGLE_CLIENT_ID</code> o hay bloqueadores de scripts de Google, el usuario puede ver disponibilidad pero no autenticarse.</td>
+                <td>Carga Google Identity Services y renderiza el botón de inicio de sesión en <code>AuthFlowView</code>.</td>
+                <td>Sin <code>VITE_GOOGLE_CLIENT_ID</code> o con bloqueadores de scripts de Google, el usuario no puede completar el Paso 1 del acceso.</td>
               </tr>
             </tbody>
           </table>
@@ -933,12 +951,12 @@
 
         <h3 id="sec-2-3">2.3 Supuestos implícitos del código</h3>
         <ul>
-          <li><strong>Sincronización del reloj del sistema:</strong> <code>google-auth-library</code> exige que el reloj UTC del contenedor <code>padel_backend</code> esté sincronizado con Google dentro de un margen de ±5 minutos. Un desfase mayor (como ocurrió con 1 hora en Windows/WSL2) provoca falsos rechazos <code>401</code>.</li>
-          <li><strong>Horario contenido en un mismo día natural:</strong> <code>obtenerTramosConfigurados()</code> asume <code>OPENING_TIME &lt; CLOSING_TIME</code> sin cruzar medianoche (<code>00:00</code>).</li>
-          <li><strong>Pista municipal única:</strong> el esquema SQL (<code>UNIQUE (fecha, hora)</code>) modela una única pista. Añadir una segunda pista requeriría añadir columna <code>pista_id</code> y migrar la restricción a <code>UNIQUE (pista_id, fecha, hora)</code>.</li>
-          <li><strong>Inicialización de BD en volumen vacío:</strong> PostgreSQL solo ejecuta <code>/docker-entrypoint-initdb.d/01-init.sql</code> la primera vez que se crea <code>pgdata</code>. Modificaciones futuras a <code>db/init.sql</code> no se aplican automáticamente sobre un volumen existente.</li>
-          <li><strong>Variables de entorno de Vite en tiempo de compilación:</strong> <code>VITE_GOOGLE_CLIENT_ID</code> y <code>VITE_API_URL</code> se incrustan estáticamente durante <code>docker compose build</code>; cambiarlas en <code>.env</code> exige reconstruir la imagen <code>frontend</code>.</li>
-          <li><strong>Disponibilidad de <code>localStorage</code>:</strong> el cliente web asume que el navegador permite almacenar <code>padel_jwt_token</code> (puede fallar en modos privados ultra-restrictivos o WebViews sin DOM Storage).</li>
+          <li><strong>Sincronización del reloj UTC:</strong> <code>GoogleIdTokenVerifier</code> exige que el reloj del contenedor <code>padel_backend</code> esté sincronizado con Google dentro del margen de tolerancia. Un desfase en Docker/WSL2 produce rechazos <code>401</code>.</li>
+          <li><strong>Horario dentro de un mismo día natural:</strong> <code>generarHorasDeInicio()</code> asume <code>OPENING_TIME &lt; CLOSING_TIME</code> sin cruzar medianoche (<code>00:00</code>).</li>
+          <li><strong>Pista municipal única:</strong> el esquema SQL (<code>UNIQUE (fecha, hora)</code>) modela una única pista. Añadir más pistas requeriría una columna <code>pista_id</code> y migrar la restricción a <code>UNIQUE (pista_id, fecha, hora)</code>.</li>
+          <li><strong>Inicialización de BD solo en volumen vacío:</strong> PostgreSQL únicamente ejecuta <code>db/init.sql</code> al crear <code>pgdata</code> por primera vez.</li>
+          <li><strong>Variables <code>VITE_*</code> en tiempo de build:</strong> <code>VITE_GOOGLE_CLIENT_ID</code>, <code>VITE_API_URL</code>, <code>VITE_CLAVE_RESERVA</code> y <code>VITE_PROVISIONAL_JWT</code> se incrustan durante <code>docker compose build</code>; modificarlas requiere reconstruir el frontend.</li>
+          <li><strong>Acceso web protegido en cliente por clave provisional:</strong> actualmente <code>App.tsx</code> bloquea el calendario si <code>!usuario || !claveValidada</code>, aunque a nivel de API <code>GET /api/reservas/disponibilidad</code> sigue siendo público.</li>
         </ul>
       </section>
 
@@ -948,11 +966,10 @@
       <section class="doc-section" id="sec-3">
         <h2><span class="sec-num">3</span> Concurrencia, Rendimiento y Casos Borde</h2>
 
-        <h3 id="sec-3-1">3.1 Procesos asíncronos, condiciones de carrera y bloqueos</h3>
+        <h3 id="sec-3-1">3.1 Concurrencia, condiciones de carrera y bloqueos</h3>
         <p>
-          El backend corre sobre el <strong>Event Loop single-thread</strong> de Node.js con E/S completamente asíncrona
-          (<code>async/await</code> sobre promesas de <code>pg</code> y <code>google-auth-library</code>). No se bloquea el hilo principal
-          con operaciones síncronas de disco ni criptografía pesada (HS256 es sub-milisegundo).
+          El backend corre sobre el modelo multihilo de <strong>Tomcat embebido</strong> con transacciones declarativas
+          (<code>@Transactional</code> / <code>@Transactional(readOnly = true)</code>) y conexiones gestionadas por <strong>HikariCP</strong>.
         </p>
 
         <h4>Análisis de condiciones de carrera (<em>Race Conditions</em>) y <em>Deadlocks</em></h4>
@@ -963,61 +980,71 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Dos vecinos reservan la misma fecha y hora simultáneamente</strong></td>
-                <td>PostgreSQL serializa la inserción sobre el índice único <code>reserva_unica</code>. El primero obtiene <code>201 Created</code>; el segundo recibe <code>SQLState 23505</code> → HTTP <code>409 Conflict</code> y su UI recarga automáticamente la cuadrícula para reflejar el tramo ocupado.</td>
+                <td><strong>Dos vecinos reservan el mismo día y hora a la vez</strong></td>
+                <td>PostgreSQL serializa el <code>INSERT</code> sobre <code>reserva_unica</code>. El primero recibe <code>201 Created</code>; el segundo dispara <code>DataIntegrityViolationException</code> en <code>saveAndFlush()</code> → HTTP <code>409 Conflict</code> y su UI recarga automáticamente la disponibilidad.</td>
                 <td><span class="tag tag-low">Mitigado</span></td>
               </tr>
               <tr>
-                <td><strong>Doble clic rápido en el mismo botón «Reservar» o «Cancelar»</strong></td>
-                <td>El frontend deshabilita el botón mediante el estado <code>procesandoHora</code> / <code>cancelandoId</code>. Incluso si llegaran dos peticiones por red, la segunda recibe <code>409</code> (en crear) o <code>404</code> (en cancelar).</td>
+                <td><strong>Doble clic rápido al confirmar o cancelar</strong></td>
+                <td>El frontend bloquea los controles mediante los estados <code>reservando</code> y <code>cancelandoId</code>. Aun si se duplicara la petición HTTP, el backend responde <code>409</code> (crear) o <code>404</code> (cancelar).</td>
                 <td><span class="tag tag-low">Mitigado</span></td>
               </tr>
               <tr>
-                <td><strong>Dos inicios de sesión simultáneos del mismo usuario</strong></td>
-                <td><code>INSERT ... ON CONFLICT (correo) DO UPDATE</code> es atómico en PostgreSQL. Bajo concurrencia extrema exacta en el primer registro podría ocurrir un reintento interno, pero nunca duplica filas.</td>
-                <td><span class="tag tag-low">Bajo</span></td>
+                <td><strong>Primer login simultáneo del mismo correo en dos dispositivos</strong></td>
+                <td><code>AuthService.guardarOActualizarUsuario()</code> hace <code>findByCorreo()</code> seguido de <code>save()</code>. Si dos peticiones exactas llegaran en paralelo para un usuario nuevo, la segunda podría recibir <code>DataIntegrityViolationException</code> (que <code>GlobalExceptionHandler</code> traduce actualmente a <code>409</code> con mensaje genérico de reserva).</td>
+                <td><span class="tag tag-med">Caso borde</span></td>
               </tr>
               <tr>
-                <td><strong>Cambio rápido de fechas en <code>DateSelector</code></strong></td>
-                <td><code>cargarDisponibilidad(fecha)</code> no usa <code>AbortController</code>. Si una petición anterior tarda más que la siguiente, podría sobrescribir momentáneamente la cuadrícula con los tramos de la fecha anterior.</td>
+                <td><strong>Cambio rápido de fechas en <code>CalendarioView</code></strong></td>
+                <td><code>cargarDisponibilidad(fecha)</code> en <code>App.tsx</code> no usa <code>AbortController</code>. Una respuesta lenta de una fecha anterior podría sobrescribir momentáneamente la fecha más reciente.</td>
                 <td><span class="tag tag-med">Caso borde</span></td>
               </tr>
               <tr>
                 <td><strong>Bloqueos (<em>Deadlocks</em>) en PostgreSQL</strong></td>
-                <td>Cada operación de repositorio ejecuta una <strong>única sentencia SQL autocommit</strong> (no hay transacciones multi-sentencia con bloqueos cruzados de tablas). El riesgo de deadlock es prácticamente nulo.</td>
+                <td>Cada transacción opera sobre una única tabla principal sin bloqueos cruzados multi-entidad. Riesgo prácticamente nulo.</td>
                 <td><span class="tag tag-low">Nulo</span></td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 id="sec-3-2">3.2 Gestión de memoria y ciclo de vida de recursos</h3>
+        <h3 id="sec-3-2">3.2 Gestión de memoria JVM y ciclo de vida de recursos</h3>
         <ul>
-          <li><strong>Pool de conexiones PostgreSQL (<code>backend/src/config/database.ts</code>):</strong> limitado explícitamente a <code>max: 10</code> conexiones simultáneas, <code>idleTimeoutMillis: 30000</code> (libera sockets inactivos tras 30s) y <code>connectionTimeoutMillis: 5000</code> (evita peticiones colgadas indefinidamente si la BD cae).</li>
-          <li><strong>Liberación segura en <code>checkDatabaseConnection()</code>:</strong> al usar <code>pool.connect()</code> explícito, la liberación <code>client.release()</code> está protegida dentro de un bloque <code>finally</code> para impedir fugas de conexiones incluso si <code>SELECT 1</code> lanza excepción. En los repositorios se usa <code>pool.query()</code>, que adquiere y libera el cliente automáticamente.</li>
-          <li><strong>Cierre ordenado (<em>Graceful Shutdown</em> en <code>server.ts</code>):</strong> captura <code>SIGTERM</code> (enviado por <code>docker stop</code>) y <code>SIGINT</code>, deja de aceptar nuevas conexiones HTTP con <code>server.close()</code> y cierra todas las conexiones TCP a PostgreSQL con <code>await pool.end()</code> antes de salir con código <code>0</code>.</li>
-          <li><strong>Frontend React:</strong> no existen <code>setInterval</code>, WebSockets ni listeners globales en <code>window</code>, por lo que no hay suscripciones que generen fugas de memoria al desmontar componentes.</li>
+          <li><strong>Optimización de RAM en contenedor (<code>backend/Dockerfile</code>):</strong> la JVM arranca con <code>-Xmx350m -Xms128m -XX:+UseSerialGC</code> sobre <code>eclipse-temurin:21-jre-alpine</code>, reduciendo significativamente el consumo en servidores pequeños o VPS económicos.</li>
+          <li><strong>Pool JDBC (HikariCP):</strong> gestionado automáticamente por Spring Boot (por defecto 10 conexiones máximas). En <code>HealthController</code>, la conexión y el <code>PreparedStatement("SELECT 1")</code> se cierran de forma garantizada mediante <em>try-with-resources</em>.</li>
+          <li><strong>Sin OSIV (<code>spring.jpa.open-in-view=false</code>):</strong> las conexiones JDBC se devuelven al pool en cuanto termina el método <code>@Transactional</code> del servicio, antes de escribir la respuesta HTTP.</li>
+          <li><strong>Frontend React:</strong> los listeners de cierre de menús (<code>click</code> y <code>Escape</code> en <code>AppHeader.tsx</code>) se limpian correctamente en la función de retorno de <code>useEffect</code>.</li>
         </ul>
 
         <h3 id="sec-3-3">3.3 Manejo y propagación de errores capa por capa</h3>
         <div class="code-block">
-          <div class="code-header"><span>backend/src/middlewares/errorHandler.ts</span><span class="lang-tag">TypeScript</span></div>
-          <pre><code class="lang-ts">export function errorHandler(err: Error, _req: Request, res: Response, _next: NextFunction): void {
-  // Errores de negocio/validación conocidos -> código HTTP exacto y mensaje en español
-  if (err instanceof AppError) {
-    res.status(err.statusCode).json({ error: err.message });
-    return;
-  }
-  // Errores no previstos (fallo de red BD, bug) -> se registra en servidor, nunca se expone stack trace
-  console.error('Error no controlado:', err);
-  res.status(500).json({ error: 'Ha ocurrido un error interno en el servidor.' });
+          <div class="code-header"><span>backend/src/main/java/com/padel/reservas/exception/GlobalExceptionHandler.java</span><span class="lang-tag">Java</span></div>
+          <pre><code class="lang-java">@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; manejarApiException(ApiException ex) {
+        return ResponseEntity.status(ex.getStatus()).body(new ErrorResponse(ex.getMessage()));
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; manejarConflictoBaseDatos(DataIntegrityViolationException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse("La pista ya está reservada en esa fecha y hora."));
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ErrorResponse&gt; manejarErrorInesperado(Exception ex) {
+        log.error("Error interno no controlado en el servidor", ex);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(new ErrorResponse("Ha ocurrido un error interno en el servidor."));
+    }
 }</code></pre>
         </div>
         <ul>
-          <li><strong>Repositorio:</strong> solo captura errores semánticos de BD (<code>23505</code> → <code>AppError(..., 409)</code>); cualquier otro error de PostgreSQL sube sin enmascarar.</li>
-          <li><strong>Servicio y Validación:</strong> lanzan <code>AppError</code> con códigos precisos (<code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>500</code>).</li>
-          <li><strong>Controlador:</strong> envuelve cada handler en <code>try / catch</code> y pasa el error a <code>next(error)</code> (necesario en Express 4, que no captura promesas rechazadas automáticamente).</li>
-          <li><strong>Cliente HTTP (<code>frontend/src/services/api.ts</code>):</strong> parsea de forma segura <code>response.json().catch(() =&gt; ({}))</code> y lanza <code>ApiError(message, status)</code>. En <code>App.tsx</code>, el error se pinta en el banner superior <code>role="alert"</code> y, si ocurrió al reservar, refresca la disponibilidad.</li>
+          <li><strong>Servicios:</strong> lanzan <code>ApiException(HttpStatus, mensaje)</code> con mensajes claros en español (<code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>409</code>, <code>500</code>).</li>
+          <li><strong>Manejador global:</strong> traduce también errores de <code>@Valid</code> (<code>MethodArgumentNotValidException</code>), JSON mal formado, parámetros faltantes y rutas inexistentes (<code>NoResourceFoundException</code>) al contrato uniforme <code>{"error": "..."}</code> sin exponer trazas de pila al cliente.</li>
+          <li><strong>Cliente HTTP (<code>frontend/src/services/api.ts</code>):</strong> parsea de forma segura <code>response.json().catch(() =&gt; ({}))</code> y lanza <code>ApiError(message, status)</code>, mostrado en la UI mediante alertas contextuales.</li>
         </ul>
       </section>
 
@@ -1029,39 +1056,39 @@
 
         <h3 id="sec-4-1">4.1 Superficie de exposición y sanitización de entradas</h3>
         <p>
-          Todos los datos externos se validan <strong>antes de tocar PostgreSQL</strong> y todas las consultas SQL usan
-          <strong>parámetros preparados</strong> (<code>$1, $2, $3</code>) imposibilitando inyección SQL (SQLi).
+          Todas las entradas se validan antes de consultar o modificar PostgreSQL, y Spring Data JPA / Hibernate ejecuta
+          exclusivamente <strong>consultas parametrizadas</strong>, eliminando el riesgo de inyección SQL (SQLi).
         </p>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Punto de entrada</th><th>Origen</th><th>Validación y sanitización aplicada</th></tr>
+              <tr><th>Punto de entrada</th><th>Acceso</th><th>Validación aplicada</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td><code>POST /api/auth/google</code> → <code>body.idToken</code></td>
+                <td><code>POST /api/auth/google</code> → <code>idToken</code> o <code>credential</code></td>
                 <td>Público</td>
-                <td>Verificación de tipo string no vacío + verificación criptográfica de firma, emisor y audiencia (<code>GOOGLE_CLIENT_ID</code>) con <code>google-auth-library</code> + exigencia de <code>email_verified !== false</code>.</td>
+                <td>Verificación criptográfica con <code>GoogleIdTokenVerifier</code> (audiencia <code>GOOGLE_CLIENT_ID</code>), exigencia de <code>email_verified != false</code>, normalización de correo (máx. 150 chars + regex) y recorte de nombre (máx. 100 chars).</td>
               </tr>
               <tr>
-                <td><code>GET /api/reservas/disponibilidad</code> → <code>query.fecha</code></td>
-                <td>Público</td>
-                <td><code>validarFecha()</code>: regex <code>^\d{4}-\d{2}-\d{2}$</code> + comprobación de calendario real con <code>Date.UTC</code>.</td>
+                <td><code>GET /api/reservas/disponibilidad</code> → <code>fecha</code></td>
+                <td>Público (JWT opcional)</td>
+                <td>Regex <code>^\d{4}-\d{2}-\d{2}$</code> + parseo estricto con <code>LocalDate.parse</code>.</td>
               </tr>
               <tr>
-                <td><code>POST /api/reservas</code> → <code>body.fecha</code>, <code>body.hora</code></td>
-                <td>Autenticado</td>
-                <td><code>validarFecha()</code> + <code>validarHora()</code> (<code>HH:MM</code>) + pertenencia a tramos configurados (<code>esTramoValido</code>) + rechazo de pasado (<code>esFechaHoraPasada</code>).</td>
+                <td><code>POST /api/reservas</code> → <code>fecha</code>, <code>hora</code></td>
+                <td>Autenticado (JWT)</td>
+                <td><code>@Valid</code> en <code>CrearReservaRequest</code> + validación de fecha, formato <code>HH:mm</code>, pertenencia a tramos configurados y bloqueo de fechas/horas pasadas.</td>
               </tr>
               <tr>
-                <td><code>DELETE /api/reservas/:id</code> → <code>params.id</code></td>
-                <td>Autenticado</td>
-                <td><code>validarIdNumerico()</code>: exige entero positivo estricto (rechaza <code>"1abc"</code>, negativos o <code>0</code>).</td>
+                <td><code>DELETE /api/reservas/{id}</code> → <code>id</code></td>
+                <td>Autenticado (JWT)</td>
+                <td>Conversión tipada a <code>Integer</code> + comprobación <code>id &gt; 0</code> + verificación de existencia (<code>404</code>), propiedad (<code>403</code>) y turno futuro (<code>400</code>).</td>
               </tr>
               <tr>
-                <td>Cabeceras HTTP y Body global</td>
+                <td>CORS global (<code>SecurityConfig</code>)</td>
                 <td>Global</td>
-                <td><code>helmet()</code> añade cabeceras de endurecimiento (<code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, etc.); <code>express.json({ limit: '100kb' })</code> previene ataques DoS por payload gigante; <code>cors()</code> filtra orígenes contra <code>CORS_ORIGIN</code>.</td>
+                <td>Lista explícita de orígenes desde <code>CORS_ORIGIN</code>; métodos <code>GET, POST, PUT, DELETE, OPTIONS</code>; cabeceras <code>Authorization, Content-Type</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -1069,23 +1096,31 @@
 
         <h3 id="sec-4-2">4.2 Autenticación y Autorización paso a paso</h3>
         <ol>
-          <li><strong>Identificación (<code>requireAuth</code> / <code>optionalAuth</code>):</strong> extrae el token tras el prefijo literal <code>Bearer </code>, verifica la firma HMAC-SHA256 con <code>env.jwtSecret</code> y comprueba que el payload contenga <code>id</code> numérico y <code>correo</code>.</li>
-          <li><strong>Autorización de propiedad (IDOR Prevention):</strong> al cancelar una reserva (<code>DELETE /api/reservas/:id</code>), el servicio recupera la fila y compara explícitamente el propietario contra el <code>req.user.id</code> del JWT firmado (nunca se confía en un <code>usuario_id</code> enviado por el cliente):
+          <li><strong>Filtro JWT (<code>JwtAuthenticationFilter</code>):</strong> inspecciona <code>Authorization: Bearer &lt;token&gt;</code> en cada petición. Si el JWT es válido, inyecta <code>UsuarioAutenticado(id, correo, nombre)</code> en el contexto de seguridad; si es inválido o ausente, deja el contexto vacío para que <code>SecurityConfig</code> decida según la ruta.</li>
+          <li><strong>Prevención de IDOR en cancelaciones:</strong> nunca se confía en un <code>usuarioId</code> del cuerpo de la petición; se utiliza el <code>id</code> del JWT firmado y se verifica explícitamente propiedad:
             <div class="code-block">
-              <div class="code-header"><span>backend/src/services/reservaService.ts</span><span class="lang-tag">TypeScript</span></div>
-              <pre><code class="lang-ts">if (reserva.usuario_id !== usuarioId) {
-  throw new AppError('No tienes permiso para cancelar la reserva de otro vecino.', 403);
+              <div class="code-header"><span>backend/src/main/java/com/padel/reservas/service/ReservaService.java</span><span class="lang-tag">Java</span></div>
+              <pre><code class="lang-java">// Regla de seguridad: un vecino solo puede cancelar sus propias reservas
+if (!reserva.getUsuario().getId().equals(usuarioId)) {
+    throw new ApiException(
+            HttpStatus.FORBIDDEN,
+            "No tienes permiso para cancelar la reserva de otro vecino."
+    );
 }</code></pre>
             </div>
           </li>
-          <li><strong>Minimización de datos en respuestas públicas:</strong> en <code>GET /api/reservas/disponibilidad</code>, los correos electrónicos de otros vecinos <strong>nunca se devuelven</strong> al cliente; solo se expone el primer nombre (<code>usuario_nombre.split(' ')[0]</code>) y <code>reservaId</code> se envía como <code>null</code> para reservas ajenas.</li>
+          <li><strong>Minimización de datos personales:</strong> en <code>GET /api/reservas/disponibilidad</code>, nunca se exponen correos de terceros; solo se muestra el primer nombre (<code>obtenerPrimerNombre()</code>) o <code>"Tú"</code> si la reserva es propia, y <code>reservaId</code> se envía como <code>null</code> para reservas ajenas.</li>
         </ol>
 
-        <h3 id="sec-4-3">4.3 Protección de secretos y datos en tránsito y reposo</h3>
+        <h3 id="sec-4-3">4.3 Protección de secretos y nota sobre la clave provisional</h3>
         <ul>
-          <li><strong>Secretos fuera del código:</strong> <code>.env</code> está listado en <code>.gitignore</code>; el repositorio solo versiona <code>.env.example</code>. Las credenciales de BD, <code>JWT_SECRET</code> y <code>GOOGLE_CLIENT_ID</code> se inyectan como variables de entorno en tiempo de ejecución (excepto <code>VITE_GOOGLE_CLIENT_ID</code>, que es un identificador público de OAuth, nunca un Client Secret).</li>
-          <li><strong>Datos en tránsito:</strong> el backend soporta <code>DATABASE_URL</code> + <code>DB_SSL=true</code> para conexiones cifradas TLS hacia PostgreSQL gestionado (Supabase/Neon). En producción web, deberá colocarse un proxy inverso con TLS/HTTPS (Cloudflare, Caddy, Traefik o balanceador cloud) delante del contenedor Nginx.</li>
-          <li><strong>Almacenamiento del JWT en cliente:</strong> se guarda en <code>localStorage</code> para mantener una API 100% compatible con SPA y la futura app Android sin gestionar cookies/CSRF. Como React escapa automáticamente el DOM (sin <code>dangerouslySetInnerHTML</code>), la superficie XSS es mínima, aunque conviene añadir una política CSP estricta en producción.</li>
+          <li><strong>Secretos fuera de Git:</strong> <code>.env</code> está excluido del repositorio; solo se versiona <code>.env.example</code>. <code>VITE_GOOGLE_CLIENT_ID</code> es un identificador público de OAuth (nunca el Client Secret).</li>
+          <li><strong>Conexiones cifradas en producción:</strong> Spring Boot permite configurar <code>SPRING_DATASOURCE_URL</code> con <code>?sslmode=require</code> para conectarse por TLS a PostgreSQL gestionado (Supabase, Neon, etc.). Delante de Nginx debe colocarse terminación HTTPS/TLS (Cloudflare, Caddy, Traefik o balanceador cloud).</li>
+          <li><strong>Clave de reserva provisional (<code>frontend/src/config/provisionalAuth.ts</code>):</strong>
+            <div class="callout callout-warn">
+              <strong>Aviso de seguridad:</strong> el Paso 2 del acceso (<code>CLAVE_RESERVA_PROVISIONAL</code>, por defecto <code>FRAMON-2026</code>) se valida <strong>exclusivamente en el navegador</strong> y se persiste en <code>localStorage['framonpadel_clave_validada']</code>. Actúa únicamente como filtro UX provisional para pruebas; no constituye una barrera criptográfica ni impide llamadas directas a la API con un JWT de Google válido. Además, <code>api.ts</code> incluye soporte temporal para <code>VITE_PROVISIONAL_JWT</code> (marcado con <code>TODO</code>) que debe eliminarse antes de producción.
+            </div>
+          </li>
         </ul>
       </section>
 
@@ -1098,34 +1133,34 @@
         <h3 id="sec-5-1">5.1 Puntos críticos (<em>Hotspots</em>) y efectos secundarios</h3>
         <div class="card-grid">
           <div class="mini-card red">
-            <h4><code>backend/src/utils/slots.ts</code></h4>
-            <p><strong>Efecto secundario crítico:</strong> si cambias <code>SLOT_DURATION_MINUTES</code> (ej. de 90 a 60) o <code>OPENING_TIME</code> con reservas futuras ya guardadas en BD, las reservas antiguas cuya hora no coincida con los nuevos tramos dejarán de aparecer en <code>disponibilidad</code> (aunque seguirán visibles en «Mis reservas»).</p>
+            <h4><code>ReservaService.java</code> (Tramos)</h4>
+            <p><strong>Efecto secundario crítico:</strong> cambiar <code>SLOT_DURATION_MINUTES</code> o <code>OPENING_TIME</code> con reservas futuras ya guardadas provocará que las reservas cuya hora no coincida con los nuevos tramos dejen de pintarse en <code>disponibilidad</code> (aunque seguirán apareciendo en «Mis reservas»).</p>
           </div>
           <div class="mini-card red">
-            <h4><code>reservaRepository.ts</code> &amp; <code>db/init.sql</code></h4>
-            <p><strong>Efecto secundario crítico:</strong> eliminar <code>TO_CHAR</code> introducirá bugs de desfase de 1 día en fechas. Eliminar la captura de <code>pgError.code === '23505'</code> convertirá conflictos normales en errores <code>500</code> genéricos.</p>
+            <h4><code>db/init.sql</code> &amp; Entidades JPA</h4>
+            <p><strong>Efecto secundario crítico:</strong> con <code>spring.jpa.hibernate.ddl-auto=validate</code>, cualquier cambio de columna en <code>Usuario.java</code> o <code>Reserva.java</code> sin actualizar PostgreSQL impedirá arrancar el backend.</p>
           </div>
           <div class="mini-card amber">
-            <h4><code>docker-compose.yml</code> (Volumen <code>pgdata</code>)</h4>
-            <p><strong>Efecto secundario crítico:</strong> ejecutar <code>docker compose down -v</code> destruye el volumen <code>pgdata</code> y borra todos los usuarios y reservas. Para reiniciar sin perder datos usa siempre <code>docker compose down</code> (sin <code>-v</code>).</p>
+            <h4><code>docker-compose.yml</code> (<code>pgdata</code>)</h4>
+            <p><strong>Efecto secundario crítico:</strong> ejecutar <code>docker compose down -v</code> destruye el volumen <code>pgdata</code> y borra todos los usuarios y reservas. Usa siempre <code>docker compose down</code> sin <code>-v</code>.</p>
           </div>
           <div class="mini-card amber">
-            <h4><code>frontend/nginx.conf</code> &amp; <code>Dockerfile</code></h4>
-            <p><strong>Efecto secundario crítico:</strong> la barra final en <code>proxy_pass http://backend:4000/api/;</code> es obligatoria para preservar las rutas. Además, cualquier cambio en <code>GOOGLE_CLIENT_ID</code> exige reconstruir el frontend (<code>docker compose up -d --build</code>).</p>
+            <h4><code>frontend/nginx.conf</code> &amp; Vite build</h4>
+            <p><strong>Efecto secundario crítico:</strong> la barra final en <code>proxy_pass http://backend:4000/api/;</code> es obligatoria. Además, cambiar <code>GOOGLE_CLIENT_ID</code> o <code>VITE_CLAVE_RESERVA</code> exige reconstruir el contenedor frontend.</p>
           </div>
         </div>
 
         <h3 id="sec-5-2">5.2 Trazabilidad, diagnóstico y logs en producción</h3>
-        <p>Actualmente el sistema emite telemetría básica por salida estándar (<code>stdout</code> / <code>stderr</code>) recogida por el driver de logs de Docker:</p>
+        <p>El backend emite logs mediante SLF4J/Logback (incluyendo advertencias en fallos de verificación de Google ID Token y errores 500) recogidos por Docker:</p>
         <div class="code-block">
           <div class="code-header"><span>Comandos de diagnóstico rápido en Docker</span><span class="lang-tag">Bash / PowerShell</span></div>
           <pre><code class="lang-bash"># Estado y salud de los 3 contenedores
 docker compose ps
 
-# Logs en tiempo real del backend (arranque, errores no controlados 500, errores de pool PG)
+# Logs en tiempo real del backend Spring Boot (arranque, Hibernate, AuthService, errores 500)
 docker logs -f --tail 100 padel_backend
 
-# Logs de acceso y proxy de Nginx (códigos 200, 401, 409, 502 Bad Gateway)
+# Logs de acceso y proxy de Nginx (200, 401, 409, 502 Bad Gateway)
 docker logs -f --tail 100 padel_frontend
 
 # Verificación end-to-end de API + conectividad PostgreSQL
@@ -1140,22 +1175,22 @@ curl http://localhost:4000/api/health</code></pre>
             <tbody>
               <tr>
                 <td><code>Error 401: invalid_client</code> en popup de Google</td>
-                <td><code>VITE_GOOGLE_CLIENT_ID</code> incorrecto o imagen frontend no reconstruida tras editar <code>.env</code>.</td>
+                <td><code>VITE_GOOGLE_CLIENT_ID</code> incorrecto o imagen frontend sin reconstruir tras editar <code>.env</code>.</td>
                 <td>Revisar <code>.env</code> y ejecutar <code>docker compose up -d --build</code>.</td>
               </tr>
               <tr>
                 <td><code>401: El token de Google no es válido o ha caducado</code></td>
-                <td>Reloj UTC del host/Docker desfasado &gt; 5 min respecto a Google, o <code>GOOGLE_CLIENT_ID</code> distinto entre frontend y backend.</td>
-                <td>Comparar <code>docker exec padel_backend date -u</code> con la hora UTC real y sincronizar el reloj del sistema.</td>
+                <td>Reloj UTC del host/Docker desfasado o <code>GOOGLE_CLIENT_ID</code> distinto entre frontend y backend.</td>
+                <td>Revisar <code>docker logs padel_backend</code> y comparar <code>docker exec padel_backend date -u</code> con la hora UTC real.</td>
               </tr>
               <tr>
                 <td><code>502 Bad Gateway</code> en <code>http://localhost:8080/api/...</code></td>
-                <td>El contenedor <code>padel_backend</code> se detuvo o falló al arrancar por variable de entorno inválida en <code>env.ts</code>.</td>
-                <td>Inspeccionar <code>docker logs padel_backend</code> para ver la excepción de arranque.</td>
+                <td><code>padel_backend</code> falló al arrancar (por ejemplo, validación de esquema Hibernate o error de conexión JDBC).</td>
+                <td>Inspeccionar <code>docker logs padel_backend</code> para ver la excepción de arranque de Spring Boot.</td>
               </tr>
               <tr>
                 <td><code>503 Service Unavailable</code> en <code>/api/health</code></td>
-                <td>PostgreSQL no responde o credenciales <code>DB_*</code> incorrectas.</td>
+                <td>PostgreSQL no responde o credenciales <code>SPRING_DATASOURCE_*</code> / <code>DB_*</code> incorrectas.</td>
                 <td>Comprobar estado <code>healthy</code> de <code>padel_postgres</code> y <code>docker logs padel_postgres</code>.</td>
               </tr>
             </tbody>
@@ -1164,17 +1199,18 @@ curl http://localhost:4000/api/health</code></pre>
 
         <h3 id="sec-5-3">5.3 Deuda técnica y limitaciones conocidas (Auditoría honesta)</h3>
         <div class="callout callout-danger">
-          <strong>Puntos pendientes de endurecer antes de un despliegue público abierto en Internet:</strong>
+          <strong>Puntos pendientes de resolver antes de un despliegue público abierto en Internet:</strong>
         </div>
         <ol>
-          <li><strong>Sin <em>Rate Limiting</em>:</strong> los endpoints <code>POST /api/auth/google</code> y <code>POST /api/reservas</code> no tienen limitador de peticiones por IP (recomendado añadir <code>express-rate-limit</code> para frenar fuerza bruta o spam).</li>
-          <li><strong>Fallback inseguro de <code>JWT_SECRET</code>:</strong> en <code>backend/src/config/env.ts</code> existe un valor por defecto (<code>'dev_secret_change_in_production'</code>). En producción debería lanzarse un error fatal al arrancar si <code>NODE_ENV === 'production'</code> y <code>JWT_SECRET</code> no está definido.</li>
-          <li><strong>Sin límite de reservas por vecino ni ventana máxima:</strong> actualmente un usuario autenticado podría reservar múltiples tramos seguidos o fechas a años vista. Conviene definir reglas municipales (ej. máximo 1–2 reservas activas por usuario y máximo 14 días de antelación).</li>
-          <li><strong>Sin migraciones versionadas de BD:</strong> el esquema depende de <code>db/init.sql</code> (solo corre en volumen vacío). Para evolucionar el esquema en producción sin pérdida de datos conviene incorporar una herramienta de migraciones (<code>node-pg-migrate</code>, <code>Knex</code> o <code>Prisma Migrate</code>).</li>
-          <li><strong>Logging no estructurado y sin trazas de verificación OIDC:</strong> <code>authService.ts</code> captura el error de <code>verifyIdToken</code> sin registrarlo en <code>console.error</code>, y el servidor usa <code>console.log</code> plano en lugar de logs JSON estructurados (ej. <code>pino</code>) con <code>requestId</code>.</li>
-          <li><strong>Sin suite de tests automatizados:</strong> falta añadir pruebas unitarias (<code>slots.ts</code>, <code>validation.ts</code>, <code>reservaService.ts</code>) y de integración HTTP (Supertest contra PostgreSQL efímero) para verificar regresiones y concurrencia real <code>409</code>.</li>
-          <li><strong>Cancelación de peticiones en <code>DateSelector</code>:</strong> añadir <code>AbortController</code> en <code>App.tsx</code> para descartar respuestas lentas si el usuario cambia rápidamente de día.</li>
-          <li><strong>Sin rol de administrador:</strong> actualmente no existe un panel para que el Ayuntamiento bloquee tramos por lluvia, mantenimiento o torneos locales.</li>
+          <li><strong>Migrar la clave de acceso provisional al backend:</strong> <code>provisionalAuth.ts</code> valida <code>FRAMON-2026</code> en el cliente y <code>api.ts</code> conserva un fallback <code>VITE_PROVISIONAL_JWT</code> (marcado con <code>TODO</code>). Debe eliminarse el bypass provisional y, si se desea restringir acceso a vecinos del pueblo, validarlo en servidor (lista blanca o código verificado en backend).</li>
+          <li><strong>Desalineación de plantilla <code>.env.example</code> y comentario en <code>docker-compose.yml</code>:</strong> <code>.env.example</code> aún contiene variables heredadas de la etapa Node.js (<code>NODE_ENV</code>, <code>JWT_EXPIRES_IN=7d</code>, <code>DB_SSL</code>) mientras que Spring Boot consume <code>JWT_EXPIRATION_MS=604800000</code> y <code>SPRING_DATASOURCE_URL</code>. Conviene limpiar <code>.env.example</code> y el comentario de cabecera de <code>docker-compose.yml</code>.</li>
+          <li><strong>Sin <em>Rate Limiting</em> ni cabeceras CSP/HSTS propias:</strong> los endpoints públicos (<code>POST /api/auth/google</code>) y de escritura (<code>POST /api/reservas</code>) no tienen limitación de peticiones por IP (recomendable en Nginx o con Bucket4j en Spring).</li>
+          <li><strong>Fallback por defecto en <code>JWT_SECRET</code>:</strong> <code>application.properties</code> y <code>docker-compose.yml</code> definen un secreto por defecto para desarrollo. En producción debería exigirse obligatoriamente por entorno sin fallback.</li>
+          <li><strong>Sin límite de reservas activas por vecino ni ventana máxima de antelación:</strong> actualmente un usuario puede reservar múltiples tramos seguidos o fechas muy lejanas. Conviene definir reglas municipales en <code>ReservaService</code> (ej. máximo 1–2 reservas activas y 7–14 días de antelación).</li>
+          <li><strong>Sin migraciones versionadas de BD:</strong> el esquema depende de <code>db/init.sql</code> (solo corre en volumen vacío). Para evolucionar tablas en producción sin borrar <code>pgdata</code> conviene incorporar <strong>Flyway</strong> o <strong>Liquibase</strong>.</li>
+          <li><strong>Sin suite de tests automatizados:</strong> falta añadir pruebas unitarias (JUnit 5 + Mockito para <code>ReservaService</code> y <code>AuthService</code>) e integración (Testcontainers con PostgreSQL 16 para validar concurrencia <code>409</code>).</li>
+          <li><strong>Cancelación de peticiones en <code>CalendarioView</code> y upsert atómico en login:</strong> añadir <code>AbortController</code> en <code>App.tsx</code> al cambiar rápido de día y valorar upsert SQL nativo en <code>UsuarioRepository</code> para evitar colisiones raras en primer registro concurrente.</li>
+          <li><strong>Sin panel ni rol de administrador:</strong> no existe rol <code>ADMIN</code> para que el Ayuntamiento bloquee tramos por mantenimiento, lluvia o torneos locales.</li>
         </ol>
       </section>
 
@@ -1193,13 +1229,13 @@ curl http://localhost:4000/api/health</code></pre>
                 <td><span class="method m-get">GET</span></td>
                 <td><code>/api/health</code></td>
                 <td>Pública</td>
-                <td><code>200</code> <code>{"status":"ok","database":"connected"}</code> · <code>503</code> si BD caída.</td>
+                <td><code>200</code> <code>{"status":"ok","database":"connected"}</code> · <code>503</code> <code>{"status":"error","database":"disconnected"}</code>.</td>
               </tr>
               <tr>
                 <td><span class="method m-post">POST</span></td>
                 <td><code>/api/auth/google</code></td>
                 <td>Pública</td>
-                <td>Body: <code>{"idToken":"..."}</code> → <code>200</code> <code>{"token":"...","usuario":{...}}</code> · <code>400</code> / <code>401</code>.</td>
+                <td>Body: <code>{"idToken":"..."}</code> (o <code>{"credential":"..."}</code>) → <code>200</code> <code>{"token":"...","usuario":{id, correo, nombre, fecha_registro}}</code> · <code>400</code> / <code>401</code> / <code>500</code>.</td>
               </tr>
               <tr>
                 <td><span class="method m-get">GET</span></td>
@@ -1211,7 +1247,7 @@ curl http://localhost:4000/api/health</code></pre>
                 <td><span class="method m-get">GET</span></td>
                 <td><code>/api/reservas/disponibilidad?fecha=YYYY-MM-DD</code></td>
                 <td>JWT opcional</td>
-                <td><code>200</code> <code>{"fecha","duracionMinutos","zonaHoraria","tramos":[...]}</code> · <code>400</code>.</td>
+                <td><code>200</code> <code>{"fecha","duracionMinutos","zonaHoraria","tramos":[{hora, horaFin, estado, esMia, reservaId, reservadoPor}]}</code> · <code>400</code>.</td>
               </tr>
               <tr>
                 <td><span class="method m-get">GET</span></td>
@@ -1223,11 +1259,11 @@ curl http://localhost:4000/api/health</code></pre>
                 <td><span class="method m-post">POST</span></td>
                 <td><code>/api/reservas</code></td>
                 <td>JWT</td>
-                <td>Body: <code>{"fecha":"YYYY-MM-DD","hora":"HH:MM"}</code> → <code>201</code> · <code>400</code> · <code>401</code> · <code>409</code>.</td>
+                <td>Body: <code>{"fecha":"YYYY-MM-DD","hora":"HH:MM"}</code> → <code>201</code> <code>{"mensaje","reserva":{...}}</code> · <code>400</code> · <code>401</code> · <code>409</code>.</td>
               </tr>
               <tr>
                 <td><span class="method m-del">DELETE</span></td>
-                <td><code>/api/reservas/:id</code></td>
+                <td><code>/api/reservas/{id}</code></td>
                 <td>JWT</td>
                 <td><code>200</code> <code>{"mensaje":"Reserva cancelada correctamente."}</code> · <code>400</code> · <code>401</code> · <code>403</code> · <code>404</code>.</td>
               </tr>
@@ -1240,21 +1276,20 @@ curl http://localhost:4000/api/health</code></pre>
   </div>
 
   <footer>
-    Documentación Técnica Exhaustiva — Proyecto Reserva Pista Municipal de Pádel · HTML autónomo listo para auditar o exportar a PDF.
+    Documentación Técnica Exhaustiva — FramonPadel (Cabeza de Framontanos) · HTML autónomo listo para auditar o exportar a PDF.
   </footer>
 
   <!-- Resaltador de sintaxis ligero y 100% offline para los bloques de código -->
   <script>
     (function highlightCode() {
-      const tsKeywords = /\b(async|await|const|let|var|return|if|else|try|catch|throw|new|export|function|import|from|interface|type|as|boolean|number|string|void|null|undefined|true|false)\b/g;
+      const javaKeywords = /\b(public|private|protected|class|interface|record|extends|implements|return|if|else|try|catch|throw|new|final|static|void|boolean|int|long|null|true|false)\b/g;
 
-      document.querySelectorAll('pre code.lang-ts').forEach((block) => {
+      document.querySelectorAll('pre code.lang-java').forEach((block) => {
         let html = block.textContent
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
 
-        // Protegemos comentarios y cadenas antes de colorear palabras clave
         const tokens = [];
         const stash = (cls, match) => {
           const idx = tokens.length;
@@ -1264,10 +1299,11 @@ curl http://localhost:4000/api/health</code></pre>
 
         html = html
           .replace(/(\/\/[^\n]*)/g, (m) => stash('tok-cm', m))
-          .replace(/(`[\s\S]*?`|'[^']*')/g, (m) => stash('tok-str', m))
-          .replace(tsKeywords, '<span class="tok-kw">$1</span>')
+          .replace(/("(?:\\.|[^"\\])*")/g, (m) => stash('tok-str', m))
+          .replace(/(@[A-Za-z_][A-Za-z0-9_]*)/g, (m) => stash('tok-ann', m))
+          .replace(javaKeywords, '<span class="tok-kw">$1</span>')
           .replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>')
-          .replace(/\b(Promise|Reserva|AppError|PgError|Request|Response|NextFunction|Error)\b/g, '<span class="tok-type">$1</span>');
+          .replace(/\b(Reserva|ReservaResponse|ApiException|HttpStatus|DataIntegrityViolationException|LocalDate|LocalTime|ZonedDateTime|ResponseEntity|ErrorResponse|Exception|GlobalExceptionHandler)\b/g, '<span class="tok-type">$1</span>');
 
         html = html.replace(/@@TOK(\d+)@@/g, (_, i) => tokens[Number(i)]);
         block.innerHTML = html;
