@@ -7,9 +7,8 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { AppHeader, VistaApp } from './components/AppHeader';
+import { AuthFlowView } from './components/AuthFlowView';
 import { CalendarioView, formatLocalDateISO } from './components/CalendarioView';
-import { ClaveReservaView } from './components/ClaveReservaView';
-import { InicioSesionView } from './components/InicioSesionView';
 import { MisReservasView } from './components/MisReservasView';
 import { NormasView } from './components/NormasView';
 import { StitchBackdrop } from './components/StitchBackdrop';
@@ -154,17 +153,12 @@ export function App({ googleConfigurado }: { googleConfigurado: boolean }) {
     );
   }
 
-  // Paso 1: Inicio de sesión con Google
-  if (!usuario) {
-    return <InicioSesionView googleConfigurado={googleConfigurado} />;
+  // Pasos 1 y 2 unificados con transición deslizante (Inicio de sesión -> Clave)
+  if (!usuario || !claveValidada) {
+    return <AuthFlowView googleConfigurado={googleConfigurado} />;
   }
 
-  // Paso 2: Clave de reserva provisional (pantalla Stitch)
-  if (!claveValidada) {
-    return <ClaveReservaView />;
-  }
-
-  // Paso 3: Aplicación principal con cabecera compartida
+  // Paso 3: Aplicación principal con cabecera compartida y transiciones entre vistas
   return (
     <div className="min-h-screen w-full flex flex-col relative overflow-hidden">
       <StitchBackdrop />
@@ -172,40 +166,42 @@ export function App({ googleConfigurado }: { googleConfigurado: boolean }) {
       <AppHeader vistaActual={vista} onCambiarVista={cambiarVista} />
 
       <main className="relative z-10 flex-1 w-full px-gutter-md sm:px-gutter-xl pb-gutter-lg flex flex-col">
-        {vista === 'calendario' && (
-          <CalendarioView
-            fechaSeleccionada={fecha}
-            disponibilidad={disponibilidad}
-            cargando={cargandoSlots}
-            reservando={reservando}
-            cancelandoId={cancelandoId}
-            feedback={feedback}
-            onCambiarFecha={(nuevaFecha) => {
-              setFeedback(null);
-              setFecha(nuevaFecha);
-            }}
-            onConfirmarReserva={handleConfirmarReserva}
-            onCancelarReserva={handleCancelarReserva}
-          />
-        )}
+        <div key={vista} className="view-enter flex-1 flex flex-col">
+          {vista === 'calendario' && (
+            <CalendarioView
+              fechaSeleccionada={fecha}
+              disponibilidad={disponibilidad}
+              cargando={cargandoSlots}
+              reservando={reservando}
+              cancelandoId={cancelandoId}
+              feedback={feedback}
+              onCambiarFecha={(nuevaFecha) => {
+                setFeedback(null);
+                setFecha(nuevaFecha);
+              }}
+              onConfirmarReserva={handleConfirmarReserva}
+              onCancelarReserva={handleCancelarReserva}
+            />
+          )}
 
-        {vista === 'mis-reservas' && (
-          <MisReservasView
-            reservas={misReservas}
-            cargando={cargandoMisReservas}
-            cancelandoId={cancelandoId}
-            feedback={feedback}
-            onCancelarReserva={handleCancelarReserva}
-            onIrAlCalendario={() => cambiarVista('calendario')}
-          />
-        )}
+          {vista === 'mis-reservas' && (
+            <MisReservasView
+              reservas={misReservas}
+              cargando={cargandoMisReservas}
+              cancelandoId={cancelandoId}
+              feedback={feedback}
+              onCancelarReserva={handleCancelarReserva}
+              onIrAlCalendario={() => cambiarVista('calendario')}
+            />
+          )}
 
-        {vista === 'normas' && (
-          <NormasView
-            duracionMinutos={disponibilidad?.duracionMinutos}
-            onIrAlCalendario={() => cambiarVista('calendario')}
-          />
-        )}
+          {vista === 'normas' && (
+            <NormasView
+              duracionMinutos={disponibilidad?.duracionMinutos}
+              onIrAlCalendario={() => cambiarVista('calendario')}
+            />
+          )}
+        </div>
       </main>
     </div>
   );

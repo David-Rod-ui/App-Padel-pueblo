@@ -117,7 +117,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
         {menuAbierto && (
           <nav
             aria-label="Menú principal"
-            className="absolute top-full left-0 mt-gutter-sm w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-xs z-30"
+            className="popover-enter absolute top-full left-0 mt-gutter-sm w-64 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-xs z-30"
           >
             <div
               aria-hidden="true"
@@ -130,7 +130,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
                 onClick={() => seleccionarOpcion('calendario')}
                 className={`w-full flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer ${
                   vistaActual === 'calendario'
-                    ? 'bg-light-surface-container text-light-on-secondary-container'
+                    ? 'active-selectable bg-light-surface-container text-light-on-secondary-container'
                     : 'text-light-on-surface hover:bg-light-surface-container-low'
                 }`}
               >
@@ -145,7 +145,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
                 onClick={() => seleccionarOpcion('mis-reservas')}
                 className={`w-full flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer ${
                   vistaActual === 'mis-reservas'
-                    ? 'bg-light-surface-container text-light-on-secondary-container'
+                    ? 'active-selectable bg-light-surface-container text-light-on-secondary-container'
                     : 'text-light-on-surface hover:bg-light-surface-container-low'
                 }`}
               >
@@ -160,7 +160,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
                 onClick={() => seleccionarOpcion('normas')}
                 className={`w-full flex items-center gap-gutter-sm rounded-lg px-gutter-md py-gutter-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer ${
                   vistaActual === 'normas'
-                    ? 'bg-light-surface-container text-light-on-secondary-container'
+                    ? 'active-selectable bg-light-surface-container text-light-on-secondary-container'
                     : 'text-light-on-surface hover:bg-light-surface-container-low'
                 }`}
               >
@@ -221,7 +221,7 @@ export function AppHeader({ vistaActual, onCambiarVista }: AppHeaderProps) {
             <div
               role="menu"
               aria-label="Menú de usuario"
-              className="absolute top-full right-0 mt-gutter-sm w-60 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-xs z-30"
+              className="popover-enter absolute top-full right-0 mt-gutter-sm w-60 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-xs z-30"
             >
               <div
                 aria-hidden="true"

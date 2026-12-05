@@ -265,7 +265,7 @@ export function CalendarioView({
                 }}
                 className={`flex flex-col items-center justify-center rounded-lg py-gutter-sm px-gutter-xs transition-colors duration-state-change ease-state-change cursor-pointer ${
                   seleccionado
-                    ? 'bg-brand-gold text-brand-espresso shadow-md'
+                    ? 'active-selectable bg-brand-gold text-brand-espresso shadow-md'
                     : dia.esPasado
                       ? 'bg-light-surface-container-high/60 text-light-on-surface-variant opacity-70 hover:bg-light-surface-container'
                       : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container'
@@ -346,7 +346,7 @@ export function CalendarioView({
                     }}
                     className={`flex flex-col items-center justify-center gap-gutter-xs rounded-xl px-gutter-sm py-gutter-md sm:p-gutter-md transition-all duration-state-change ease-state-change cursor-pointer ${
                       seleccionadaPropia
-                        ? 'border-2 border-light-error bg-light-error/10 text-light-error shadow-md'
+                        ? 'active-selectable border-2 border-light-error bg-light-error/10 text-light-error shadow-md'
                         : 'border-2 border-success bg-success-container text-on-success-container hover:shadow-md'
                     }`}
                   >
@@ -409,7 +409,7 @@ export function CalendarioView({
                   }}
                   className={`flex flex-col items-center justify-center gap-gutter-xs rounded-xl px-gutter-sm py-gutter-md sm:p-gutter-md transition-colors duration-state-change ease-state-change cursor-pointer ${
                     seleccionadaLibre
-                      ? 'border-2 border-brand-amber bg-brand-gold text-brand-espresso shadow-md'
+                      ? 'active-selectable border-2 border-brand-amber bg-brand-gold text-brand-espresso shadow-md'
                       : 'border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-brand-gold hover:bg-light-surface-container-low'
                   }`}
                 >

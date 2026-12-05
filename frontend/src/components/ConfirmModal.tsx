@@ -53,13 +53,13 @@ export function ConfirmModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-brand-espresso/50 backdrop-blur-sm"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-brand-espresso/50 backdrop-blur-sm"
       onClick={() => {
         if (!cargando) onCerrar();
       }}
     >
       <div
-        className="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg"
+        className="modal-panel-enter w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-2xl p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera con icono */}

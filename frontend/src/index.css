@@ -14,3 +14,91 @@
   direction: ltr;
   vertical-align: middle;
 }
+
+/* ================= ANIMACIONES GLOBALES (60fps GPU: transform + opacity) ================= */
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popoverEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.view-enter {
+  animation: viewEnter 250ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.modal-backdrop-enter {
+  animation: modalBackdropEnter 180ms ease-out both;
+}
+
+.modal-panel-enter {
+  animation: modalPanelEnter 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.popover-enter {
+  animation: popoverEnter 160ms ease-out both;
+  transform-origin: top center;
+}
+
+/* Microinteracción: escalado suave al pasar el ratón sobre elementos seleccionables activos */
+.active-selectable {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.15s ease-out, border-color 0.15s ease-out;
+  will-change: transform;
+}
+
+.active-selectable:hover:not(:disabled) {
+  transform: scale(1.04);
+}
+
+.active-selectable:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+/* Respeta la preferencia del sistema operativo por movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .view-enter,
+  .modal-backdrop-enter,
+  .modal-panel-enter,
+  .popover-enter {
+    animation: none;
+  }
+  .active-selectable:hover:not(:disabled) {
+    transform: none;
+  }
+}
