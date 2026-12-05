@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Bloqueo de viewport 100dvh sin scroll global en móvil (< 768px) */
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+/* Utilidades para áreas seguras (notch superior y barra de gestos inferior en móvil) */
+.safe-top {
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
 /* Estilos base para iconos Material Symbols Outlined del sistema de diseño Stitch */
 .material-symbols-outlined {
   display: inline-block;

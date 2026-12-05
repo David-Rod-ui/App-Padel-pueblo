@@ -13,15 +13,15 @@ export function NormasView({
   return (
     <section
       aria-label="Normas e información"
-      className="flex-1 w-full rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg"
+      className="flex-1 min-h-0 w-full rounded-xl bg-light-surface-container-lowest shadow-2xl border border-light-outline-variant p-3.5 md:p-gutter-xl flex flex-col overflow-hidden gap-3 md:gap-gutter-lg"
     >
-      {/* Cabecera */}
-      <div className="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
-        <div className="flex flex-col gap-gutter-xs">
-          <h1 className="font-headline text-headline-md sm:text-headline-lg text-light-on-surface tracking-tight">
+      {/* Cabecera fija */}
+      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2.5 md:pb-gutter-md">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="font-headline text-title-lg md:text-headline-lg text-light-on-surface tracking-tight">
             Normas e información
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
+          <p className="font-body text-body-sm md:text-body-md text-light-on-surface-variant">
             Todo lo que necesitas saber para disfrutar de la pista de Cabeza de Framontanos
           </p>
         </div>
@@ -29,17 +29,18 @@ export function NormasView({
         <button
           type="button"
           onClick={onIrAlCalendario}
-          className="inline-flex items-center gap-gutter-xs rounded-full bg-brand-gold px-gutter-lg py-gutter-sm text-brand-espresso shadow-sm hover:bg-brand-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer"
+          className="inline-flex items-center gap-gutter-xs rounded-full bg-brand-gold px-3.5 md:px-gutter-lg py-2 text-brand-espresso shadow-sm hover:bg-brand-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change cursor-pointer"
         >
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
             calendar_month
           </span>
-          <span className="font-label text-label-md">Ir al calendario</span>
+          <span className="font-label text-label-md">Calendario</span>
         </button>
       </div>
 
-      {/* Cuadrícula de dos columnas */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg flex-1">
+      {/* Zona central scrolleable en móvil */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pb-3 safe-bottom">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-gutter-lg">
         {/* Columna 1: Normas de uso */}
         <article className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
           <div className="flex items-center gap-gutter-sm">
@@ -180,6 +181,7 @@ export function NormasView({
             </p>
           </div>
         </article>
+        </div>
       </div>
     </section>
   );

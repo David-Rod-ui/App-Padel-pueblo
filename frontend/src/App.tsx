@@ -132,10 +132,10 @@ export function App({ googleConfigurado }: { googleConfigurado: boolean }) {
     setVista(nuevaVista);
   };
 
-  // Pantalla de carga inicial mientras verificamos si hay JWT guardado
+  // Pantalla de carga inicial dentro de 100dvh
   if (cargandoAuth) {
     return (
-      <main className="min-h-screen w-full flex items-center justify-center p-gutter-md relative overflow-hidden">
+      <main className="h-[100dvh] max-h-[100dvh] md:min-h-screen w-full flex items-center justify-center p-gutter-md relative overflow-hidden">
         <StitchBackdrop />
         <div className="relative z-10 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl px-gutter-xl py-gutter-lg flex items-center gap-gutter-md">
           <div className="w-10 h-10 rounded-lg overflow-hidden bg-brand-gold">
@@ -158,15 +158,15 @@ export function App({ googleConfigurado }: { googleConfigurado: boolean }) {
     return <AuthFlowView googleConfigurado={googleConfigurado} />;
   }
 
-  // Paso 3: Aplicación principal con cabecera compartida y transiciones entre vistas
+  // Paso 3: Shell principal bloqueado en 100dvh en móvil (< 768px) sin scroll global
   return (
-    <div className="min-h-screen w-full flex flex-col relative overflow-hidden">
+    <div className="h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col md:min-h-screen md:h-auto md:max-h-none w-full relative">
       <StitchBackdrop />
 
       <AppHeader vistaActual={vista} onCambiarVista={cambiarVista} />
 
-      <main className="relative z-10 flex-1 w-full px-gutter-md sm:px-gutter-xl pb-gutter-lg flex flex-col">
-        <div key={vista} className="view-enter flex-1 flex flex-col">
+      <main className="relative z-10 flex-1 min-h-0 w-full px-2.5 pb-2.5 md:px-gutter-xl md:pb-gutter-lg flex flex-col overflow-hidden">
+        <div key={vista} className="view-enter flex-1 min-h-0 flex flex-col">
           {vista === 'calendario' && (
             <CalendarioView
               fechaSeleccionada={fecha}
